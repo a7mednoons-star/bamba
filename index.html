@@ -118,7 +118,7 @@ body.light .vwave i.on{background:#ff5d8f}
 .pfav{display:flex;justify-content:center;margin:6px 0}.pfav .av{width:96px;height:96px;font-size:38px}.pfav img.av{object-fit:cover}
 #pf input,#pu input,#sd textarea{margin:5px 0}.pfu{text-align:center}.pfu h3{justify-content:center;margin:6px 0 2px}.pfu .un{color:var(--mut);direction:ltr}.pfu .bio{margin:10px 0;white-space:pre-wrap;word-break:break-word}
 #pferr,#sderr{color:#ff6b6b;margin-top:8px;font-size:14px}
-.trl{display:flex;flex-direction:column;gap:4px;max-height:140px;overflow:auto;margin-top:6px}.trl div{display:flex;align-items:center;gap:8px;background:var(--card);border-radius:12px;padding:4px 8px}.trl .av{width:30px;height:30px;font-size:13px}.trl b{flex:1;font-size:14px}.trl button{padding:4px 8px;font-size:12px;border-radius:10px;background:var(--line)}
+.trl{display:flex;flex-direction:column;gap:4px;max-height:140px;overflow:auto;margin-top:6px}.trl>div{display:flex;align-items:center;gap:8px;background:var(--card);border-radius:12px;padding:4px 8px}.trl .av{width:30px;height:30px;font-size:13px}.trl b{flex:1;font-size:14px}.trl button{padding:4px 8px;font-size:12px;border-radius:10px;background:var(--line)}
 .lbl{font-size:12px;color:var(--mut);margin-top:10px;display:flex;gap:6px;align-items:center}.lbl .i{width:14px;height:14px}
 #sd textarea{width:100%;background:var(--card);color:inherit;border:1px solid transparent;border-radius:14px;padding:11px 14px;font:inherit;min-height:90px;resize:none;outline:0}
 .sw8{display:flex;gap:8px;margin:8px 0}.sw8 i{width:30px;height:30px;border-radius:50%;cursor:pointer;border:3px solid transparent;transition:transform .2s var(--spring)}.sw8 i.on{border-color:#fff;transform:scale(1.15)}
@@ -156,6 +156,13 @@ dialog textarea{width:100%;background:var(--card);color:inherit;border:1px solid
 .egrid{flex:1;overflow:auto;display:grid;grid-template-columns:repeat(auto-fill,minmax(42px,1fr));gap:2px;align-content:start}.egrid button{font-size:26px;height:42px;border-radius:12px;font-family:"Apple Color Emoji","Segoe UI Emoji","Noto Color Emoji",sans-serif}.egrid button:hover{background:var(--card)}.egrid small{grid-column:1/-1;color:var(--mut);font-size:12px;padding:6px 4px 2px}
 .msg a{color:inherit;text-decoration:underline;word-break:break-all}.msg,.rx,.picker{font-family:system-ui,-apple-system,"Segoe UI",Roboto,"Apple Color Emoji","Noto Color Emoji",sans-serif}
 .picker .plus{font-size:18px;width:28px;height:28px;border-radius:50%;background:var(--card);display:flex;align-items:center;justify-content:center;align-self:center}
+.ttl{font-size:10px;background:var(--line);color:var(--tx);padding:1px 7px;border-radius:8px;margin-inline-start:5px;font-weight:600}
+.tag{font-size:10px;padding:1px 7px;border-radius:8px;margin-inline-start:5px;background:linear-gradient(135deg,#ffd45c,#ff8a5c);color:#3a1500;font-weight:700}.tag.a{background:var(--acc2);color:#fff}
+.gil{display:flex;gap:6px;margin:8px 0;align-items:center}.gil input{direction:ltr;font-size:12px}.gil button{padding:9px 12px;border-radius:12px;background:var(--card);flex:none}.gil .i{width:18px;height:18px}
+#gi .trl{max-height:240px}.trl>div{cursor:pointer}.trl small{display:block;color:var(--mut);font-size:11px}.trl .nmw{flex:1;min-width:0}.trl .nmw b{display:block;font-size:14px}
+.chk{display:flex;align-items:center;gap:10px;background:var(--card);border-radius:12px;padding:10px 12px;margin:6px 0}.chk input{width:20px;height:20px;accent-color:var(--acc2);padding:0}
+#pfnote{display:none;background:#ff5d8f22;border:1px solid #ff5d8f66;color:var(--tx);border-radius:14px;padding:10px 12px;margin:6px 0;font-size:14px}
+#gierr,#geerr,#gperr,#rverr{color:#ff6b7f;margin-top:6px;font-size:14px}
 </style></head>
 <body>
 <svg width="0" height="0" style="position:absolute"><defs>
@@ -211,7 +218,7 @@ dialog textarea{width:100%;background:var(--card);color:inherit;border:1px solid
 <div class="compose" id="compose" style="position:relative"><div id="lockhint"><span data-ic="lock"></span><span data-ic="chev"></span></div><div class="recbar"><span class="dot"></span><b id="rtime">0:00</b><span id="rhint">اسحب لفوق للقفل · اسحب لجنب للإلغاء</span><button class="ib" id="rdel" data-ic="trash" title="حذف"></button></div><div class="pill"><button class="ib" id="emob" data-ic="smile"></button><button class="ib" id="img" data-ic="image"></button><input type="file" id="file" accept="image/*" hidden><input id="txt" placeholder="اكتب رسالة" autocomplete="off"></div>
 <button class="cbtn" id="mic" data-ic="mic"></button><button class="cbtn" id="rsend" data-ic="send"></button><button class="cbtn" id="send" data-ic="send"></button></div></div></div></div>
 <dialog id="pv"><img id="pvimg" alt=""><input id="pvcap" placeholder="اكتب تعليق (اختياري)" autocomplete="off" style="margin-top:10px"><div class="row"><button class="btn g" id="pvx" data-ic="x">إلغاء</button><button class="btn" id="pvsend" data-ic="send">إرسال</button></div></dialog>
-<dialog id="pf"><h3 data-ic="user" id="pft">ملفك الشخصي</h3><div class="pfav" id="pfav"></div><button class="btn g" id="pfphoto" data-ic="image">تغيير الصورة</button><input type="file" id="pffile" accept="image/*" hidden>
+<dialog id="pf"><h3 data-ic="user" id="pft">ملفك الشخصي</h3><div id="pfnote"></div><div class="pfav" id="pfav"></div><button class="btn g" id="pfphoto" data-ic="image">تغيير الصورة</button><input type="file" id="pffile" accept="image/*" hidden>
 <input id="pfname" placeholder="الاسم الظاهر" maxlength="40"><input id="pfuser" placeholder="اسم المستخدم (إنجليزي، أرقام، _ .)" maxlength="20" dir="ltr" autocapitalize="none" autocomplete="off"><input id="pfbio" placeholder="نبذة عنك (بايو)" maxlength="200">
 <div class="lbl" id="pftl" data-ic="shield">الموثوقين عندك (يشوفوا قصصك)</div><div class="trl" id="pftr"></div>
 <button class="btn g" id="pffb" data-ic="shield">رسالة للمطوّر</button><button class="btn" id="pfsave" data-ic="check">حفظ</button><button class="btn g" id="pfcancel" data-ic="x">إغلاق</button><div id="pferr"></div></dialog>
@@ -228,13 +235,20 @@ dialog textarea{width:100%;background:var(--card);color:inherit;border:1px solid
 <dialog id="bd"><h3 data-ic="ban">حظر مستخدم</h3><div class="rpt" id="bdt"></div><div class="chips" id="bdc"></div><input id="bdr" placeholder="السبب (يظهر للمستخدم)" maxlength="150"><button class="btn" id="bdgo" data-ic="ban">تنفيذ الحظر</button><button class="btn g" id="bdx" data-ic="x">إلغاء</button><div id="bderr"></div></dialog>
 <dialog id="ad"><h3 data-ic="shield">لوحة المطوّر</h3><div class="chips" id="adtabs"></div><div class="adb" id="adbody"></div><button class="btn g" id="adx" data-ic="x">إغلاق</button></dialog>
 <dialog id="emo"><input id="eq" placeholder="ابحث عن إيموجي (smile, قلب, fire...)"><div class="ecats" id="ecats"></div><div class="egrid" id="egrid"></div></dialog>
+<dialog id="gi"><div class="pfu"><div class="pfav" id="giav"></div><h3 id="gin"></h3><div class="un" id="giun"></div><div class="bio" id="gid"></div></div>
+<div class="lbl" id="gicnt" data-ic="users">0</div><div class="gil" id="gilbox"><input id="gilink" readonly><button id="gicopy" data-ic="copy"></button><button id="girg" data-ic="chat" title="رابط جديد"></button></div>
+<div class="trl" id="gimem"></div><div class="lbl" id="gihint" data-ic="lock">المالك مينفعش يغادر إلا بعد نقل الملكية أو حذف الجروب</div>
+<button class="btn g" id="gied" data-ic="edit">تعديل بيانات الجروب</button><button class="btn g sh dng" id="gilv" data-ic="logout">مغادرة الجروب</button><button class="btn g sh dng" id="gidel" data-ic="trash">حذف الجروب</button><button class="btn g" id="girp" data-ic="flag">إبلاغ عن الجروب</button><button class="btn g" id="gix" data-ic="x">إغلاق</button><div id="gierr"></div></dialog>
+<dialog id="ge"><h3 data-ic="edit">بيانات الجروب</h3><input id="gename" placeholder="اسم الجروب" maxlength="60"><textarea id="gedesc" maxlength="200" placeholder="وصف الجروب"></textarea><input id="geun" placeholder="يوزر للجروب (اختياري)" dir="ltr" autocapitalize="none" maxlength="20"><button class="btn" id="gesave" data-ic="check">حفظ</button><button class="btn g" id="gex" data-ic="x">إلغاء</button><div id="geerr"></div></dialog>
+<dialog id="gp"><h3 data-ic="shield" id="gpt">صلاحيات الأدمن</h3><label class="chk"><input type="checkbox" id="gp1"> طرد الأعضاء</label><label class="chk"><input type="checkbox" id="gp2"> تعديل بيانات الجروب ورابطه</label><label class="chk"><input type="checkbox" id="gp3"> إعطاء ألقاب للأعضاء</label><button class="btn" id="gpsave" data-ic="check">حفظ</button><button class="btn g" id="gpx" data-ic="x">إلغاء</button><div id="gperr"></div></dialog>
+<dialog id="rv"><h3 data-ic="ban">سحب اسم المستخدم</h3><div class="rpt" id="rvt"></div><textarea id="rvx" maxlength="250"></textarea><button class="btn" id="rvgo" data-ic="send">سحب وإرسال الرسالة</button><button class="btn g" id="rvx2" data-ic="x">إلغاء</button><div id="rverr"></div></dialog>
 <div id="sv"><div id="sbars"></div><div id="shead"></div><div id="sbody"></div></div>
 <dialog id="dlg"><h3 data-ic="chat">شات جديد</h3><input id="email" placeholder="اسم مستخدم الشخص (مثلاً ahmed_1)" dir="ltr" autocapitalize="none"><button class="btn" id="goDm" data-ic="user">شات فردي</button><hr>
-<h3 data-ic="users">جروب</h3><input id="gname" placeholder="اسم الجروب"><input id="gemails" placeholder="أسماء المستخدمين مفصولة بفاصلة" dir="ltr" autocapitalize="none"><button class="btn" id="goGrp" data-ic="users">إنشاء جروب</button><button class="btn g" onclick="dlg.close()" data-ic="x">إغلاق</button><div id="derr"></div></dialog>
+<h3 data-ic="users">جروب جديد</h3><input id="gname" placeholder="اسم الجروب"><input id="gemails" placeholder="أسماء المستخدمين مفصولة بفاصلة" dir="ltr" autocapitalize="none"><button class="btn" id="goGrp" data-ic="users">إنشاء جروب</button><hr><h3 data-ic="plus">انضم لجروب</h3><input id="joinin" placeholder="رابط الدعوة أو @يوزر الجروب" dir="ltr" autocapitalize="none"><button class="btn" id="goJoin" data-ic="plus">انضمام</button><button class="btn g" onclick="dlg.close()" data-ic="x">إغلاق</button><div id="derr"></div></dialog>
 <script type="module">
 import {initializeApp} from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
 import {getAuth,GoogleAuthProvider,signInWithPopup,onAuthStateChanged,signOut,setPersistence,browserLocalPersistence,signInWithRedirect,getRedirectResult} from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
-import {initializeFirestore,doc,setDoc,getDoc,getDocs,collection,query,where,onSnapshot,addDoc,updateDoc,orderBy,arrayUnion,deleteField,deleteDoc,writeBatch,limit,Timestamp,serverTimestamp} from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
+import {initializeFirestore,doc,setDoc,getDoc,getDocs,collection,query,where,onSnapshot,addDoc,updateDoc,orderBy,arrayUnion,deleteField,deleteDoc,writeBatch,arrayRemove,limit,Timestamp,serverTimestamp} from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
 import {firebaseConfig} from "./config.js";
 const ic=n=>`<svg class="i"><use href="#i-${n}"/></svg>`;
 const app=initializeApp(firebaseConfig),auth=getAuth(app),db=initializeFirestore(app,{experimentalAutoDetectLongPolling:true});
@@ -256,10 +270,11 @@ onAuthStateChanged(auth,async u=>{$('splash').classList.add('gone');setTimeout((
 U=u;$('login').style.display='none';$('app').style.display='flex';
 try{const pd=await getDoc(doc(db,'profiles',u.uid));myProf=pd.exists()?pd.data():null}catch(e){alert('لازم تنشر قواعد Firestore الجديدة الأول ('+(e.code||e.message)+')');return}
 deleteDoc(doc(db,'users',u.uid)).catch(()=>{});
+try{const nd=await getDoc(doc(db,'notices',u.uid));noticeInfo=nd.exists()?nd.data():null}catch(e){}
 if(myProf)users[u.uid]=myProf;
 if(!myProf||!myProf.username)await openProfile(true);
 setMyAv();subStories();cleanStories();startMod();
-window.__subChats=subChats;subChats();async function subChats(){if(unsubC)unsubC();unsubC=onSnapshot(query(collection(db,'chats'),where('members','array-contains',u.uid)),async s=>{chats=s.docs.map(d=>({id:d.id,...d.data()}));if(cur){const f=chats.find(c=>c.id===cur.id);if(f)cur=f}
+window.__subChats=subChats;subChats();async function subChats(){if(unsubC)unsubC();unsubC=onSnapshot(query(collection(db,'chats'),where('members','array-contains',u.uid)),async s=>{chats=s.docs.map(d=>({id:d.id,...d.data()}));if(cur){const f=chats.find(c=>c.id===cur.id);if(f)cur=f;else leaveView();if($('gi').open)paintGroup()}
 for(const c of chats)for(const m of c.members)if(!users[m]){try{const d=await getDoc(doc(db,'profiles',m));users[m]=d.data()||{name:'مستخدم'}}catch(e){users[m]={name:'مستخدم'}}}renderList()},e=>{console.error(e);setTimeout(subChats,3000)})}});
 const avSVG=(t,c)=>'data:image/svg+xml;utf8,'+encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48"><rect width="48" height="48" fill="${c}"/><text x="24" y="32" font-size="22" font-family="Arial" font-weight="700" fill="#fff" text-anchor="middle">${t}</text></svg>`);
 const avatar=(uid,cls='')=>{const p=users[uid]||{};return p.photo?`<img class="av ${cls}" src="${esc(p.photo)}" alt="">`:`<div class="av ${cls}" style="background:${colr(uid)}">${esc(ini(p.name))}</div>`};
@@ -279,7 +294,7 @@ d.style.setProperty('--i',Math.min(L.children.length,12));if(!seenItems.has(c.id
 const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 $('q').oninput=renderList;function setArch(v){showArch=v;renderList()}$('brand').onclick=()=>setArch(!showArch);const clearedC=c=>{const t=c.clearedAt&&c.clearedAt[U.uid];return !!t&&(c.lastAt?.seconds||0)*1000<=t};
 function open(id){cur=chats.find(c=>c.id===id);const vt=document.startViewTransition&&innerWidth<=700?f=>document.startViewTransition(f):f=>f();vt(()=>document.body.classList.add('chat'));$('empty').style.display='none';$('chat').style.display='flex';
-$('ctitle').innerHTML=esc(title(cur))+(cur.isGroup?'':badge(otherOf(cur)));if(!cur.isGroup&&users[otherOf(cur)]&&users[otherOf(cur)].photo){$('cav').innerHTML=`<img src="${esc(users[otherOf(cur)].photo)}" style="width:100%;height:100%;border-radius:50%;object-fit:cover">`;$('cav').style.background=''}else{$('cav').textContent=ini(title(cur));$('cav').style.background=colr(cur.id)}$('cav').onclick=$('ctitle').onclick=()=>{if(!cur.isGroup)openUser(otherOf(cur),cur.id)};replyTo=null;editing=null;$('rbar').style.display='none';
+$('ctitle').innerHTML=esc(title(cur))+(cur.isGroup?'':badge(otherOf(cur)));if(!cur.isGroup&&users[otherOf(cur)]&&users[otherOf(cur)].photo){$('cav').innerHTML=`<img src="${esc(users[otherOf(cur)].photo)}" style="width:100%;height:100%;border-radius:50%;object-fit:cover">`;$('cav').style.background=''}else{$('cav').textContent=ini(title(cur));$('cav').style.background=colr(cur.id)}$('cav').onclick=$('ctitle').onclick=()=>{if(!cur.isGroup)openUser(otherOf(cur),cur.id);else openGroup()};replyTo=null;editing=null;$('rbar').style.display='none';
 lastSeen=0;updBlockUI();subMsgs(id)}
 function subMsgs(id){if(unsubM)unsubM();unsubM=onSnapshot(query(collection(db,'chats',id,'messages'),orderBy('ts')),s=>{if(!cur||cur.id!==id)return;{const ca=cur.clearedAt&&cur.clearedAt[U.uid];msgsCache=s.docs.map(d=>({id:d.id,...d.data()})).filter(m=>!ca||!m.ts||m.ts.seconds*1000>ca)}const last=msgsCache[msgsCache.length-1];if(last&&last.from!==U.uid&&msgsCache.length>lastSeen&&lastSeen)ding();lastSeen=msgsCache.length;try{renderMsgs()}catch(e){console.error(e)}markRead()},e=>{console.error(e);setTimeout(()=>{if(cur&&cur.id===id)subMsgs(id)},2000)})}
 $('back').onclick=()=>{const f=()=>document.body.classList.remove('chat');document.startViewTransition&&innerWidth<=700?document.startViewTransition(f):f()};
@@ -305,7 +320,7 @@ function buildMsg(m,fresh){const me=m.from===U.uid,d=document.createElement('div
 d.className='msg'+(me?' me':'')+(fresh?' new':'')+(selId===m.id?' sel':'');if(fresh)d.addEventListener('animationend',()=>d.classList.remove('new'),{once:true});
 const t=m.ts?new Date(m.ts.seconds*1000).toLocaleTimeString([],{hour:'2-digit',minute:'2-digit'}):'';
 const read=me&&cur.members.filter(x=>x!==U.uid).every(x=>(m.readBy||[]).includes(x));
-let h='';if(cur.isGroup&&!me)h+=`<div class="nm" style="color:${colr(m.from)}">${esc((users[m.from]||{}).name||'')}${badge(m.from)}</div>`;
+let h='';if(cur.isGroup&&!me)h+=`<div class="nm" style="color:${colr(m.from)}">${esc((users[m.from]||{}).name||'')}${badge(m.from)}${(cur.titles&&cur.titles[m.from])?`<span class="ttl">${esc(cur.titles[m.from])}</span>`:''}</div>`;
 if(m.deleted)h+=`<div class="del">${ic('ban')} تم حذف الرسالة</div>`;else{
 if(m.replyTo)h+=`<div class="reply">${esc(m.replyTo.text||'')}</div>`;
 if(m.image){const ar=(m.iw&&m.ih)?Math.max(.62,Math.min(1.6,m.iw/m.ih)):0;h+=`<div class="mimg${ar?'':' noar'}"${ar?` style="aspect-ratio:${ar.toFixed(3)}"`:''}><img src="${m.image}" alt=""></div>`}if(m.audio){const wv=(m.wave&&m.wave.length>=8)?[...m.wave].map(Number):Array.from({length:32},(_,i)=>{let x=0;for(const c of m.id+i)x=(x*31+c.charCodeAt(0))>>>0;return 2+x%8});h+=`<div class="vp" data-dur="${m.dur||0}"><button class="vpb">${ic('play')}</button><div class="vwave">${wv.map(v=>`<i style="height:${12+v*9}%"></i>`).join('')}</div><span class="vt">${fmtS((m.dur||0)/1000)}</span><button class="vsp">1x</button></div>`}if(m.text)h+=`<div>${lnk(m.text)}</div>`}
@@ -325,7 +340,7 @@ w.onpointerdown=ev=>{ev.stopPropagation();down=true;try{w.setPointerCapture(ev.p
 d.querySelectorAll('.rx span').forEach(x=>x.onclick=ev=>{ev.stopPropagation();react(m,x.dataset.e)});
 return d}
 function renderMsgs(){const f=$('msearch').value.toLowerCase();const M=$('msgs');
-const msig=m=>[m.text,m.edited,m.deleted,!!m.ts,m.from===U.uid?(m.readBy||[]).length:'',JSON.stringify(m.reactions||{}),(m.image||'').length,(m.audio||'').length,m.dur,users[m.from]&&users[m.from].name].join('|');
+const msig=m=>[m.text,m.edited,m.deleted,!!m.ts,m.from===U.uid?(m.readBy||[]).length:'',JSON.stringify(m.reactions||{}),(m.image||'').length,(m.audio||'').length,m.dur,users[m.from]&&users[m.from].name,(cur.titles||{})[m.from]].join('|');
 const first=lastChat!==cur.id;if(first){msgEls.clear();sepEls.clear();selId=null;M.innerHTML=''}lastChat=cur.id;
 const sig=cur.id+'|'+f+'|'+msgsCache.map(m=>m.id+msig(m)).join(',');if(sig===lastSig)return;lastSig=sig;
 const wasBottom=first||M.scrollHeight-M.scrollTop-M.clientHeight<120;const prevTop=M.scrollTop;
@@ -388,6 +403,7 @@ $('mic').addEventListener('pointerup',up);$('mic').addEventListener('pointercanc
 $('mic').addEventListener('contextmenu',e=>e.preventDefault());
 $('rdel').onclick=()=>recFinish(false);$('rsend').onclick=()=>recFinish(true);
 $('newc').onclick=()=>{$('derr').textContent='';dlg.showModal()};
+const rand=n=>{const a=new Uint8Array(n);crypto.getRandomValues(a);return [...a].map(x=>'abcdefghijklmnopqrstuvwxyz0123456789'[x%36]).join('')};
 async function byUser(n){n=String(n).trim().replace(/^@/,'').toLowerCase();if(!/^[a-z0-9_.]{3,20}$/.test(n))return null;const d=await getDoc(doc(db,'usernames',n));return d.exists()?{uid:d.data().uid}:null}
 const openWhenReady=id=>{let n=0;const t=setInterval(()=>{if(chats.find(c=>c.id===id)){clearInterval(t);dlg.close();open(id)}else if(++n>40){clearInterval(t);$('derr').textContent='اتعمل الشات بس لسه ماظهرش، حدّث الصفحة'}},250)};
 $('goDm').onclick=async()=>{const er=$('derr');er.textContent='';const un=$('email').value.trim();if(!un)return er.textContent='اكتب اسم المستخدم';
@@ -395,7 +411,7 @@ try{er.textContent='جاري البحث...';const o=await byUser(un);if(!o)retur
 const id=[U.uid,o.uid].sort().join('_');await setDoc(doc(db,'chats',id),{members:[U.uid,o.uid].sort(),isGroup:false},{merge:true});er.textContent='';openWhenReady(id)}catch(e){er.textContent='خطأ: '+(e.code||'')+' '+e.message}};
 $('goGrp').onclick=async()=>{const er=$('derr');er.textContent='';try{const nm=$('gname').value.trim();if(!nm)return er.textContent='اكتب اسم الجروب';const ms=[U.uid];
 for(const e of $('gemails').value.split(',').filter(x=>x.trim())){const o=await byUser(e);if(!o)return er.textContent='مش لاقي المستخدم '+e.trim();ms.push(o.uid)}
-const r=await addDoc(collection(db,'chats'),{members:[...new Set(ms)],isGroup:true,name:nm,createdBy:U.uid,lastMsg:'',lastAt:serverTimestamp(),unread:{}});openWhenReady(r.id)}catch(e){er.textContent='خطأ: '+(e.code||'')+' '+e.message}};
+const id='g'+rand(15),code=rand(16),b=writeBatch(db);b.set(doc(db,'chats',id),{members:[...new Set(ms)],isGroup:true,name:nm,owner:U.uid,createdBy:U.uid,admins:{},titles:{},invite:code,uname:'',desc:'',lastMsg:'',lastAt:serverTimestamp(),unread:{}});b.set(doc(db,'invites','c_'+code),{chatId:id,name:nm});await b.commit();const r={id};openWhenReady(r.id)}catch(e){er.textContent='خطأ: '+(e.code||'')+' '+e.message}};
 
 // ===== profile =====
 let pfPhoto='',pfResolve=null,pfOnboard=false;
@@ -407,16 +423,16 @@ const row=document.createElement('div');row.innerHTML=`${avatar(d.id)}<b>${esc(u
 row.querySelector('button').onclick=async()=>{await setTrust(d.id,false);row.remove()};box.appendChild(row)}}catch(e){box.textContent='تعذر التحميل'}}
 function openProfile(onboard){pfOnboard=onboard;const p=myProf||{};$('pfname').value=p.name||U.displayName||'';$('pfuser').value=p.username||(isAdm()?'yato':'');$('pfbio').value=p.bio||'';pfPhoto=p.photo||'';$('pferr').textContent='';
 $('pft').lastChild.textContent=onboard?' أهلاً! اختار اسمك واسم المستخدم':' ملفك الشخصي';$('pfcancel').style.display=onboard?'none':'';$('pftl').style.display=$('pftr').style.display=onboard?'none':'';
-pfPaint();if(!onboard)renderTrusted();$('pf').showModal();return new Promise(res=>{pfResolve=res;if(!onboard)res()})}
+pfPaint();if(!onboard)renderTrusted();if(!$('pf').open)$('pf').showModal();$('pfnote').style.display=onboard&&noticeInfo?'block':'none';$('pfnote').textContent=noticeInfo?noticeInfo.text:'';return new Promise(res=>{pfResolve=res;if(!onboard)res()})}
 $('pf').addEventListener('cancel',e=>{if(pfOnboard)e.preventDefault()});
 $('pfcancel').onclick=()=>$('pf').close();$('pfname').oninput=pfPaint;
 $('pfphoto').onclick=()=>$('pffile').click();
 $('pffile').onchange=async e=>{const f=e.target.files[0];e.target.value='';if(!f)return;try{pfPhoto=(await compressImg(f,192,.8,60000)).url;pfPaint()}catch(err){$('pferr').textContent='مقدرتش أفتح الصورة'}};
 $('pfsave').onclick=async()=>{const er=$('pferr');er.textContent='';const name=$('pfname').value.trim(),un=$('pfuser').value.trim().toLowerCase().replace(/^@/,''),bio=$('pfbio').value.trim();
-if(!name)return er.textContent='اكتب اسمك';if(RESERVED.includes(un)&&!isAdm())return er.textContent='الاسم ده محجوز';if(!UNRE.test(un))return er.textContent='اسم المستخدم من 3 ل 20 حرف: إنجليزي صغير وأرقام و _ و . بس';
+if(!name)return er.textContent='اكتب اسمك';if(RESERVED.includes(un)&&!isAdm())return er.textContent='الاسم ده محجوز';if(noticeInfo&&noticeInfo.old===un)return er.textContent='اختار اسم مختلف عن الاسم اللي اتسحب منك';if(!UNRE.test(un))return er.textContent='اسم المستخدم من 3 ل 20 حرف: إنجليزي صغير وأرقام و _ و . بس';
 try{const old=myProf&&myProf.username;let claim=true;if(un!==old){const ex=await getDoc(doc(db,'usernames',un));if(ex.exists()&&ex.data().uid!==U.uid)return er.textContent='اسم المستخدم ده مأخوذ، جرب غيره';if(ex.exists())claim=false}else claim=false;
 const b=writeBatch(db);if(claim)b.set(doc(db,'usernames',un),{uid:U.uid});if(old&&old!==un)b.delete(doc(db,'usernames',old));
-b.set(doc(db,'profiles',U.uid),isAdm()?{username:un,name,photo:pfPhoto||'',bio,badge:'admin'}:{username:un,name,photo:pfPhoto||'',bio});await b.commit();
+if(noticeInfo)b.delete(doc(db,'notices',U.uid));b.set(doc(db,'profiles',U.uid),isAdm()?{username:un,name,photo:pfPhoto||'',bio,badge:'admin'}:{username:un,name,photo:pfPhoto||'',bio});await b.commit();
 myProf=isAdm()?{username:un,name,photo:pfPhoto||'',bio,badge:'admin'}:{username:un,name,photo:pfPhoto||'',bio};users[U.uid]=myProf;setMyAv();renderList();$('pf').close();if(pfResolve){pfResolve();pfResolve=null}}catch(e){er.textContent='خطأ: '+(e.code||'')+' '+e.message}};
 async function isTrusted(uid){try{return(await getDoc(doc(db,'trust',U.uid,'to',uid))).exists()}catch(e){return false}}
 async function setTrust(uid,on){const b=writeBatch(db);const a=doc(db,'trust',U.uid,'to',uid),c=doc(db,'trustIn',uid,'by',U.uid);if(on){b.set(a,{ts:serverTimestamp()});b.set(c,{ts:serverTimestamp()})}else{b.delete(a);b.delete(c)}await b.commit()}
@@ -483,11 +499,14 @@ const tms=t=>t?(t.toMillis?t.toMillis():(t.__ms||(t.seconds?t.seconds*1000:0))):
 const badge=uid=>{const p=users[uid];return p&&p.badge==='admin'?`<span class="vb" title="مطوّر Bamba">${ic('shield')}</span>`:''};
 const lnk=t=>esc(t).replace(/(https?:\/\/[^\s<]+)/g,'<a href="$1" target="_blank" rel="noopener">$1</a>');
 const toast=t=>{const d=document.createElement('div');d.className='toast';d.textContent=t;document.body.appendChild(d);setTimeout(()=>d.remove(),2200)};
-let blocked=new Set(),banInfo=null,appealInfo=null,banTimer=null,modUnsubs=[];
+let noticeInfo=null,blocked=new Set(),banInfo=null,appealInfo=null,banTimer=null,modUnsubs=[];
 function startMod(){modUnsubs.forEach(f=>f());modUnsubs=[];
 modUnsubs.push(onSnapshot(collection(db,'blocks',U.uid,'list'),s=>{blocked=new Set(s.docs.map(d=>d.id));renderList();updBlockUI()},e=>console.error(e)));
 modUnsubs.push(onSnapshot(doc(db,'bans',U.uid),s=>{banInfo=s.exists()?s.data():null;paintBan()},e=>console.error(e)));
 modUnsubs.push(onSnapshot(doc(db,'appeals',U.uid),s=>{appealInfo=s.exists()?s.data():null;paintBan()},e=>console.error(e)));
+modUnsubs.push(onSnapshot(doc(db,'notices',U.uid),s=>{noticeInfo=s.exists()?s.data():null;checkForced()},e=>console.error(e)));
+modUnsubs.push(onSnapshot(doc(db,'profiles',U.uid),s=>{if(s.exists()){myProf=s.data();users[U.uid]=myProf;setMyAv()}checkForced()},e=>console.error(e)));
+{const jp=new URLSearchParams(location.search).get('join');if(jp&&/^[a-z0-9]{16}$/.test(jp)){history.replaceState(null,'',location.pathname);joinGroup('c_'+jp)}}
 if(isAdm()){$('adbtn').style.display='inline-flex';
 if(myProf&&myProf.badge!=='admin'&&myProf.username)setDoc(doc(db,'profiles',U.uid),{...myProf,badge:'admin'}).then(()=>{myProf.badge='admin';users[U.uid]=myProf;renderList()}).catch(console.error);
 modUnsubs.push(onSnapshot(query(collection(db,'reports'),where('status','==','open')),s=>{const n=s.docs.length;$('adcnt').textContent=n||'';$('adcnt').style.display=n?'flex':'none'},e=>console.error(e)))}}
@@ -522,12 +541,13 @@ $('fbsend').onclick=async()=>{const t=$('fbx').value.trim();if(!t)return $('fber
 let adTab='reports';const nm=uid=>{const p=users[uid]||{};return (p.username?'@'+p.username:'؟')+(p.name?' ('+p.name+')':'')};
 const KL={user:'مستخدم',msg:'رسالة',group:'جروب'};
 $('adbtn').onclick=()=>{$('ad').showModal();adLoad('reports')};$('adx').onclick=()=>$('ad').close();
-async function adLoad(tab){adTab=tab;const T=$('adtabs');T.innerHTML='';[['reports','بلاغات'],['appeals','طعون'],['bans','محظورين'],['fb','رسائل']].forEach(([k,l])=>{const b=document.createElement('button');b.className='chip'+(k===tab?' on':'');b.textContent=l;b.onclick=()=>adLoad(k);T.appendChild(b)});
+async function adLoad(tab){adTab=tab;const T=$('adtabs');T.innerHTML='';[['reports','بلاغات'],['appeals','طعون'],['bans','محظورين'],['users','يوزرات'],['fb','رسائل']].forEach(([k,l])=>{const b=document.createElement('button');b.className='chip'+(k===tab?' on':'');b.textContent=l;b.onclick=()=>adLoad(k);T.appendChild(b)});
 const B=$('adbody');B.innerHTML='<div class="ar">جاري التحميل...</div>';
 try{let docs=[];
 if(tab==='reports')docs=(await getDocs(query(collection(db,'reports'),where('status','==','open')))).docs;
 else if(tab==='appeals')docs=(await getDocs(query(collection(db,'appeals'),where('status','==','pending')))).docs;
 else if(tab==='bans')docs=(await getDocs(collection(db,'bans'))).docs;
+else if(tab==='users'){B.innerHTML='';const r=document.createElement('div');r.className='ar';r.innerHTML='<b>سحب اسم مستخدم</b><small>المستخدم هيتجبر يختار يوزر جديد قبل ما يستخدم التطبيق</small><input id="rvun" dir="ltr" placeholder="اسم المستخدم" autocapitalize="none"><div class="row"><button id="rvgo0" class="dng">سحب</button></div><small id="rvuerr"></small>';B.appendChild(r);r.querySelector('#rvgo0').onclick=async()=>{const o=await byUser(r.querySelector('#rvun').value);if(!o)return r.querySelector('#rvuerr').textContent='مش لاقي المستخدم';await ensureProfile(o.uid);askRevoke(o.uid)};return}
 else docs=(await getDocs(query(collection(db,'feedback'),orderBy('ts','desc'),limit(40)))).docs;
 const ids=new Set();docs.forEach(d=>{const x=d.data();[x.from,x.target].forEach(i=>i&&ids.add(i));if(tab==='appeals'||tab==='bans')ids.add(d.id)});await Promise.all([...ids].map(ensureProfile));
 B.innerHTML='';
@@ -536,7 +556,7 @@ r.querySelector('#bungo').onclick=async()=>{const o=await byUser(r.querySelector
 if(!docs.length){B.insertAdjacentHTML('beforeend','<div class="ar"><small>مفيش حاجة هنا</small></div>');return}
 docs.forEach(d=>{const x=d.data(),r=document.createElement('div');r.className='ar';const row=(l,fn,c)=>{let rw=r.querySelector('.row');if(!rw){rw=document.createElement('div');rw.className='row';r.appendChild(rw)}const b=document.createElement('button');b.textContent=l;if(c)b.className=c;b.onclick=async()=>{try{await fn();adLoad(tab)}catch(e){alert(e.code||e.message)}};rw.appendChild(b)};
 if(tab==='reports'){r.innerHTML=`<b>بلاغ عن ${KL[x.kind]||''}</b><small>من ${esc(nm(x.from))}${x.target?' ضد '+esc(nm(x.target)):''} · ${new Date(tms(x.ts)).toLocaleString('ar-EG')}</small>${x.text?`<div>«${esc(x.text)}»</div>`:''}<div>${esc(x.reason)}</div>`;
-if(x.target)row('حظر المستخدم',()=>{askBan(x.target,d.id);return Promise.resolve()},'dng');row('تم / تجاهل',()=>setDoc(doc(db,'reports',d.id),{status:'closed'},{merge:true}))}
+if(x.target)row('حظر المستخدم',()=>{askBan(x.target,d.id);return Promise.resolve()},'dng');if(x.target)row('سحب اليوزر',()=>{askRevoke(x.target);return Promise.resolve()},'dng');row('تم / تجاهل',()=>setDoc(doc(db,'reports',d.id),{status:'closed'},{merge:true}))}
 else if(tab==='appeals'){r.innerHTML=`<b>طعن من ${esc(nm(d.id))}</b><div>${esc(x.text)}</div>`;row('قبول (رفع الحظر)',async()=>{const b=writeBatch(db);b.delete(doc(db,'bans',d.id));b.set(doc(db,'appeals',d.id),{status:'accepted'},{merge:true});await b.commit()});row('رفض',()=>setDoc(doc(db,'appeals',d.id),{status:'rejected'},{merge:true}),'dng')}
 else if(tab==='bans'){const u=tms(x.until);r.innerHTML=`<b>${esc(nm(d.id))}</b><small>${u>Date.UTC(3000,0,1)?'دائم':'لحد '+new Date(u).toLocaleString('ar-EG')}${u<Date.now()?' (انتهى)':''} · ${esc(x.reason||'')}</small>`;row('رفع الحظر',()=>deleteDoc(doc(db,'bans',d.id)))}
 else{r.innerHTML=`<b>${esc(nm(x.from))}</b><small>${new Date(tms(x.ts)).toLocaleString('ar-EG')}</small><div>${esc(x.text)}</div>`;row('حذف',()=>deleteDoc(doc(db,'feedback',d.id)))}
@@ -557,6 +577,63 @@ L.forEach(e=>{const b=document.createElement('button');b.textContent=e;b.onclick
 $('eq').oninput=paintEmo;
 $('emo').addEventListener('click',e=>{if(e.target===$('emo'))$('emo').close()});
 $('emob').onclick=()=>openEmoji(e=>{const t=$('txt'),a=t.selectionStart??t.value.length,z=t.selectionEnd??a;t.value=t.value.slice(0,a)+e+t.value.slice(z);t.setSelectionRange(a+e.length,a+e.length);morph()});
+
+// ---- forced username screen + revoke
+function checkForced(){if(!myProf||myProf.username)return;if(!(pfOnboard&&$('pf').open)){openProfile(true);$('pfname').value=myProf.name||''}$('pfnote').style.display=noticeInfo?'block':'none';$('pfnote').textContent=noticeInfo?noticeInfo.text:''}
+let rvUid=null;
+function askRevoke(uid){if(uid===U.uid)return alert('مينفعش تسحب يوزرك');const p=users[uid]||{};if(!p.username)return alert('المستخدم ده معندوش يوزر');rvUid=uid;$('rvt').textContent='سحب @'+p.username+' من '+(p.name||'');$('rvx').value='تم سحب اسم المستخدم بتاعك لمخالفة قواعد Bamba. اختار اسم مستخدم جديد عشان تكمل.';$('rverr').textContent='';$('rv').showModal()}
+$('rvx2').onclick=()=>$('rv').close();
+$('rvgo').onclick=async()=>{const p=users[rvUid]||{},txt=$('rvx').value.trim();if(!txt)return $('rverr').textContent='اكتب الرسالة';
+try{const b=writeBatch(db);b.delete(doc(db,'usernames',p.username));b.set(doc(db,'profiles',rvUid),{username:''},{merge:true});b.set(doc(db,'notices',rvUid),{text:txt.slice(0,300),old:p.username,ts:serverTimestamp(),by:U.uid});await b.commit();users[rvUid]={...p,username:''};$('rv').close();toast('تم سحب اليوزر وإرسال الرسالة');if($('ad').open)adLoad(adTab)}catch(e){$('rverr').textContent='خطأ: '+(e.code||e.message)}};
+// ---- groups
+const gOwner=c=>c.owner||c.createdBy||'';
+const isGAdmin=(c,u)=>!!(c.admins&&c.admins[u]);
+const gPerm=(c,u,p)=>u===gOwner(c)||!!(c.admins&&c.admins[u]&&c.admins[u][p]);
+function leaveView(){cur=null;document.body.classList.remove('chat');$('chat').style.display='none';$('empty').style.display='flex';if($('gi').open)$('gi').close()}
+const gLink=c=>location.origin+location.pathname+'?join='+c.invite;
+async function openGroup(){const c=cur;if(!c||!c.isGroup)return;await Promise.all(c.members.map(ensureProfile));$('gierr').textContent='';paintGroup();if(!$('gi').open)$('gi').showModal()}
+function paintGroup(){const c=cur;if(!c||!c.isGroup)return;const me=U.uid,isO=me===gOwner(c),canE=gPerm(c,me,'edit');
+$('giav').innerHTML=`<div class="av" style="background:${colr(c.id)}">${esc(ini(c.name))}</div>`;$('gin').textContent=c.name;$('giun').textContent=c.uname?'@'+c.uname:'';$('gid').textContent=c.desc||'';
+$('gicnt').lastChild.textContent=' '+c.members.length+' عضو';
+$('gilbox').style.display=(c.invite||canE)?'':'none';$('gilink').value=c.invite?gLink(c):'مفيش رابط لسه';$('girg').style.display=canE?'':'none';$('gicopy').style.display=c.invite?'':'none';
+$('gied').style.display=canE?'':'none';$('gilv').style.display=isO?'none':'';$('gidel').style.display=isO?'':'none';$('gihint').style.display=isO?'':'none';
+const L=$('gimem');L.innerHTML='';const own=gOwner(c);
+[...c.members].sort((a,b)=>(b===own)-(a===own)||(isGAdmin(c,b)-isGAdmin(c,a))).forEach(u=>{const p=users[u]||{},d=document.createElement('div');
+d.innerHTML=`${avatar(u)}<div class="nmw"><b>${esc(p.name||'مستخدم')}${badge(u)}${u===own?'<span class="tag">المالك</span>':isGAdmin(c,u)?'<span class="tag a">أدمن</span>':''}${(c.titles&&c.titles[u])?`<span class="ttl">${esc(c.titles[u])}</span>`:''}</b><small>${p.username?'@'+esc(p.username):''}${u===me?' · انت':''}</small></div>`;
+d.onclick=()=>memberSheet(u);L.appendChild(d)})}
+$('gix').onclick=()=>$('gi').close();
+$('gicopy').onclick=async()=>{try{await navigator.clipboard.writeText(gLink(cur));toast('اتنسخ الرابط')}catch(e){$('gilink').select()}};
+$('girp').onclick=()=>{$('gi').close();openReport({kind:'group',target:'',chatId:cur.id,msgId:'',text:''})};
+$('girg').onclick=async()=>{const c=cur;try{const code=rand(16),b=writeBatch(db);b.set(doc(db,'invites','c_'+code),{chatId:c.id,name:c.name});if(c.invite)b.delete(doc(db,'invites','c_'+c.invite));b.set(doc(db,'chats',c.id),{invite:code},{merge:true});await b.commit();toast('رابط جديد، القديم بطل يشتغل')}catch(e){$('gierr').textContent='خطأ: '+(e.code||e.message)}};
+$('gilv').onclick=async()=>{const c=cur;if(gOwner(c)===U.uid)return;if(!confirm('تغادر الجروب؟'))return;try{await updateDoc(doc(db,'chats',c.id),{members:arrayRemove(U.uid),['admins.'+U.uid]:deleteField(),['titles.'+U.uid]:deleteField()});leaveView()}catch(e){$('gierr').textContent='خطأ: '+(e.code||e.message)}};
+$('gidel').onclick=async()=>{const c=cur;if(gOwner(c)!==U.uid)return;if(!confirm('حذف الجروب نهائي للكل. متأكد؟'))return;
+try{const b=writeBatch(db);if(c.invite)b.delete(doc(db,'invites','c_'+c.invite));if(c.uname)b.delete(doc(db,'invites','n_'+c.uname));b.delete(doc(db,'chats',c.id));try{await b.commit()}catch(e){await deleteDoc(doc(db,'chats',c.id))}leaveView()}catch(e){$('gierr').textContent='خطأ: '+(e.code||e.message)}};
+$('gied').onclick=()=>{const c=cur;$('gename').value=c.name||'';$('gedesc').value=c.desc||'';$('geun').value=c.uname||'';$('geerr').textContent='';$('ge').showModal()};$('gex').onclick=()=>$('ge').close();
+$('gesave').onclick=async()=>{const c=cur,er=$('geerr'),name=$('gename').value.trim(),desc=$('gedesc').value.trim().slice(0,200),un=$('geun').value.trim().toLowerCase().replace(/^@/,'');
+if(!name)return er.textContent='اكتب اسم الجروب';if(un&&!UNRE.test(un))return er.textContent='يوزر الجروب: 3 ل 20 حرف إنجليزي صغير وأرقام و _ .';
+try{const old=c.uname||'',b=writeBatch(db);
+if(un!==old){if(un){const ex=await getDoc(doc(db,'invites','n_'+un));if(ex.exists())return er.textContent='يوزر الجروب ده مأخوذ';b.set(doc(db,'invites','n_'+un),{chatId:c.id,name})}if(old)b.delete(doc(db,'invites','n_'+old))}
+b.set(doc(db,'chats',c.id),{name,desc,uname:un},{merge:true});
+if(name!==c.name){if(c.invite)b.set(doc(db,'invites','c_'+c.invite),{chatId:c.id,name},{merge:true});if(un&&un===old)b.set(doc(db,'invites','n_'+un),{chatId:c.id,name},{merge:true})}
+await b.commit();$('ge').close();$('ctitle').textContent=name}catch(e){er.textContent='خطأ: '+(e.code||e.message)}};
+function memberSheet(u){const c=cur,me=U.uid,isO=me===gOwner(c),p=users[u]||{};$('mst').textContent=p.name||'';const B=$('msb');B.innerHTML='';
+const add=(icn,txt,fn,cls)=>{const b=document.createElement('button');b.className='btn g sh '+(cls||'');b.innerHTML=ic(icn)+txt;b.onclick=async()=>{$('msheet').close();try{await fn()}catch(e){alert('خطأ: '+(e.code||e.message))}};B.appendChild(b)};
+add('user','عرض الملف',()=>{$('gi').close();openUser(u,c.id)});
+if(u!==me){
+if(gPerm(c,me,'title'))add('edit','تعيين لقب',()=>{const t=prompt('اللقب (سيبه فاضي لإزالته)',(c.titles&&c.titles[u])||'');if(t===null)return;return updateDoc(doc(db,'chats',c.id),{['titles.'+u]:t.trim()?t.trim().slice(0,24):deleteField()})});
+if(isO){if(isGAdmin(c,u)){add('shield','تعديل صلاحيات الأدمن',()=>openPerm(u));add('x','إزالة من الأدمن',()=>updateDoc(doc(db,'chats',c.id),{['admins.'+u]:deleteField()}),'dng')}else add('shield','ترقية لأدمن',()=>openPerm(u))}
+if(gPerm(c,me,'kick')&&u!==gOwner(c)&&(isO||!isGAdmin(c,u)))add('ban','طرد من الجروب',()=>{if(!confirm('تطرد '+(p.name||'العضو')+'؟'))return;return updateDoc(doc(db,'chats',c.id),{members:arrayRemove(u),['admins.'+u]:deleteField(),['titles.'+u]:deleteField()})},'dng');
+if(isO)add('lock','نقل الملكية له',()=>{if(!confirm('تنقل ملكية الجروب لـ '+(p.name||'العضو')+'؟ هتبقى أدمن بكل الصلاحيات.'))return;return updateDoc(doc(db,'chats',c.id),{owner:u,['admins.'+u]:deleteField(),['admins.'+me]:{kick:true,edit:true,title:true}})},'dng')}
+$('msheet').showModal()}
+let gpU=null;
+function openPerm(u){gpU=u;const a=(cur.admins&&cur.admins[u])||{kick:false,edit:false,title:false};$('gpt').lastChild.textContent=' صلاحيات '+((users[u]||{}).name||'');$('gp1').checked=!!a.kick;$('gp2').checked=!!a.edit;$('gp3').checked=!!a.title;$('gperr').textContent='';$('gp').showModal()}
+$('gpx').onclick=()=>$('gp').close();
+$('gpsave').onclick=async()=>{try{await updateDoc(doc(db,'chats',cur.id),{['admins.'+gpU]:{kick:$('gp1').checked,edit:$('gp2').checked,title:$('gp3').checked}});$('gp').close()}catch(e){$('gperr').textContent='خطأ: '+(e.code||e.message)}};
+// ---- join
+async function joinGroup(key){try{const d=await getDoc(doc(db,'invites',key));if(!d.exists())return alert('الرابط ده مش شغال أو اتغير');const{chatId,name}=d.data();if(chats.find(c=>c.id===chatId)){open(chatId);return}
+if(!confirm('تنضم لجروب «'+name+'»؟'))return;const b=writeBatch(db),jd=doc(db,'joins',chatId+'_'+U.uid);b.set(jd,{chatId,key});b.update(doc(db,'chats',chatId),{members:arrayUnion(U.uid)});await b.commit();deleteDoc(jd).catch(()=>{});openWhenReady(chatId)}catch(e){alert('مقدرتش أنضم: '+(e.code||e.message))}}
+function parseJoin(v){v=v.trim();let m=v.match(/[?&]join=([a-z0-9]{16})/i);if(m)return 'c_'+m[1].toLowerCase();m=v.match(/^c_[a-z0-9]{16}$/i);if(m)return v.toLowerCase();v=v.replace(/^@/,'').toLowerCase();return UNRE.test(v)?'n_'+v:null}
+$('goJoin').onclick=async()=>{const k=parseJoin($('joinin').value);if(!k)return $('derr').textContent='اكتب رابط الدعوة أو @يوزر الجروب';$('derr').textContent='';await joinGroup(k)};
 const dlg=$('dlg');
 document.querySelectorAll('[data-ic]').forEach(b=>b.insertAdjacentHTML('afterbegin',ic(b.dataset.ic)));
 
