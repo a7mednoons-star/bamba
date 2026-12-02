@@ -156,4 +156,23 @@ const c=document.createElement('canvas');c.width=im.width*k;c.height=im.height*k
 await post({image:c.toDataURL('image/jpeg',.7)},'📷 صورة');e.target.value=''};
 let rec=null,chunks=[],tmr;
 $('mic').onclick=async()=>{if(rec){rec.stop();return}try{const st=await navigator.mediaDevices.getUserMedia({audio:true});rec=new MediaRecorder(st,{audioBitsPerSecond:24000});chunks=[];
-rec.ondataavailable=e=>chunks.push(e.data);$('mic').textContent='⏹';$('mic').cla
+rec.ondataavailable=e=>chunks.push(e.data);$('mic').textContent='⏹';$('mic').classList.add('rec');tmr=setTimeout(()=>rec&&rec.stop(),60000);
+rec.onstop=()=>{clearTimeout(tmr);st.getTracks().forEach(t=>t.stop());$('mic').textContent='🎤';$('mic').classList.remove('rec');const b=new Blob(chunks,{type:rec.mimeType});rec=null;
+const r=new FileReader();r.onload=()=>{if(r.result.length>900000)return alert('التسجيل طويل');post({audio:r.result},'🎤 رسالة صوتية')};r.readAsDataURL(b)}}catch(e){alert('مفيش إذن للمايك')}};
+$('newc').onclick=()=>{$('derr').textContent='';dlg.showModal()};
+async function byEmail(e){const s=await getDocs(query(collection(db,'users'),where('email','==',e.trim().toLowerCase())));return s.docs[0]?{uid:s.docs[0].id}:null}
+$('goDm').onclick=async()=>{const o=await byEmail($('email').value);if(!o)return $('derr').textContent='الشخص ده لسه مسجلش في Bamba';
+const id=[U.uid,o.uid].sort().join('_');if(!(await getDoc(doc(db,'chats',id))).exists())await setDoc(doc(db,'chats',id),{members:[U.uid,o.uid].sort(),isGroup:false,lastMsg:'',lastAt:serverTimestamp(),unread:{}});
+dlg.close();setTimeout(()=>open(id),600)};
+$('goGrp').onclick=async()=>{const ms=[U.uid];for(const e of $('gemails').value.split(',').filter(x=>x.trim())){const o=await byEmail(e);if(!o)return $('derr').textContent='مش لاقي: '+e;ms.push(o.uid)}
+if(!$('gname').value.trim())return $('derr').textContent='اكتب اسم الجروب';
+const r=await addDoc(collection(db,'chats'),{members:[...new Set(ms)],isGroup:true,name:$('gname').value.trim(),createdBy:U.uid,lastMsg:'',lastAt:serverTimestamp(),unread:{}});dlg.close();setTimeout(()=>open(r.id),600)};
+const dlg=$('dlg');
+document.addEventListener('pointerdown',e=>{const b=e.target.closest('button');if(!b)return;const r=b.getBoundingClientRect(),d=Math.max(r.width,r.height),x=document.createElement('span');x.className='ripple';x.style.cssText=`width:${d}px;height:${d}px;left:${e.clientX-r.left-d/2}px;top:${e.clientY-r.top-d/2}px`;b.appendChild(x);setTimeout(()=>x.remove(),600)});
+// swipe to reply
+(()=>{let sx=0,el=null,m=null;const M=document.getElementById('msgs');
+M.addEventListener('touchstart',e=>{el=e.target.closest('.msg');sx=e.touches[0].clientX;if(el){el.classList.remove('swipe');m=msgsCache.find(x=>x.id===el.dataset.id)}},{passive:true});
+M.addEventListener('touchmove',e=>{if(!el)return;const dx=e.touches[0].clientX-sx;if(Math.abs(dx)<90)el.style.transform=`translateX(${dx}px)`},{passive:true});
+M.addEventListener('touchend',e=>{if(!el)return;const dx=e.changedTouches[0].clientX-sx;el.classList.add('swipe');el.style.transform='';if(Math.abs(dx)>60&&m&&!m.deleted){act('r',m);navigator.vibrate&&navigator.vibrate(15)}el=null})})();
+
+</script></body></html>
