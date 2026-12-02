@@ -90,9 +90,9 @@ const $=id=>document.getElementById(id);let U=null,chats=[],cur=null,unsubM=null
 const prefs=JSON.parse(localStorage.bamba||'{"pins":[],"arch":[],"light":false}');const save=()=>localStorage.bamba=JSON.stringify(prefs);
 document.body.classList.toggle('light',prefs.light);
 const prov=new GoogleAuthProvider();prov.setCustomParameters({prompt:'select_account'});
-setPersistence(auth,browserLocalPersistence).catch(()=>{});getRedirectResult(auth).catch(e=>$('lerr').textContent=e.message);
+setPersistence(auth,browserLocalPersistence).catch(()=>{});
 if(navigator.storage&&navigator.storage.persist)navigator.storage.persist();
-$('gbtn').onclick=async()=>{$('lerr').textContent='';try{await setPersistence(auth,browserLocalPersistence);await signInWithPopup(auth,prov)}catch(e){if(['auth/popup-blocked','auth/operation-not-supported-in-this-environment','auth/web-storage-unsupported'].includes(e.code))signInWithRedirect(auth,prov);else if(e.code!=='auth/popup-closed-by-user')$('lerr').textContent=e.message}};
+$('gbtn').onclick=()=>{$('lerr').textContent='';signInWithPopup(auth,prov).catch(e=>{if(e.code==='auth/popup-blocked')$('lerr').textContent='المتصفح منع النافذة. اسمح بالنوافذ المنبثقة لهذا الموقع وجرب تاني.';else if(e.code!=='auth/popup-closed-by-user'&&e.code!=='auth/cancelled-popup-request')$('lerr').textContent=e.code+': '+e.message})};
 $('out').onclick=()=>{if(confirm('متأكد إنك عاوز تسجل خروج؟'))signOut(auth)};
 if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js').catch(()=>{});
 const COL=['#00a884','#e5533d','#7e57c2','#2196f3','#f39c12','#d81b60','#009688','#8d6e63'];
