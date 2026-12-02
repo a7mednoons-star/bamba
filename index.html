@@ -37,6 +37,34 @@ body{background-image:radial-gradient(circle at 20% 0,#0f2a30 0,#0b141a 50%)}
 .acts{display:flex!important;opacity:0;transition:.15s}.msg:hover .acts,.msg:focus-within .acts,.msg:active .acts{opacity:1}
 dialog::backdrop{background:#0009;backdrop-filter:blur(3px)}
 dialog{background:#202c33;color:inherit;border:0;border-radius:12px;min-width:280px}dialog input{margin:6px 0}
+
+:root{--spring:linear(0,.55 12%,.95 28%,1.06 40%,1.02 55%,1 70%,1);--ease:cubic-bezier(.2,.8,.2,1)}
+html{scroll-behavior:smooth}*{-webkit-tap-highlight-color:transparent}
+::-webkit-scrollbar{width:6px}::-webkit-scrollbar-thumb{background:#ffffff22;border-radius:6px}
+body{overscroll-behavior:none}.side,.main{padding-bottom:env(safe-area-inset-bottom)}.bar{padding-top:max(10px,env(safe-area-inset-top))}
+.bar,.compose{background:#202c33cc;backdrop-filter:blur(14px) saturate(1.4);-webkit-backdrop-filter:blur(14px) saturate(1.4)}
+body.light .bar,body.light .compose{background:#ffffffcc}
+#login{background:linear-gradient(120deg,#075e54,#0b141a,#00a884,#0b141a);background-size:300% 300%;animation:bg 14s ease infinite}@keyframes bg{50%{background-position:100% 50%}}
+#login>*{animation:up .7s var(--ease) both}#login>*:nth-child(2){animation-delay:.12s}#login>*:nth-child(3){animation-delay:.24s}@keyframes up{from{opacity:0;transform:translateY(24px)}}
+.item{animation:in .45s var(--ease) both;animation-delay:calc(var(--i,0)*40ms);position:relative;overflow:hidden}@keyframes in{from{opacity:0;transform:translateX(-18px)}}
+html[dir=rtl] .item{animation-name:inr}@keyframes inr{from{opacity:0;transform:translateX(18px)}}
+.item:hover{transform:translateX(-3px);background:#202c33}
+.msg{animation:none;transform-origin:bottom;animation:pop .45s var(--spring) both}
+.msg.me{animation-name:popme}@keyframes pop{from{opacity:0;transform:translateX(-20px) scale(.85)}}@keyframes popme{from{opacity:0;transform:translateX(20px) scale(.85)}}
+.msg.me{background:linear-gradient(135deg,#00735c,#005c4b)}
+.badge{animation:bounce 1.6s var(--spring) infinite}@keyframes bounce{0%,60%,100%{transform:scale(1)}30%{transform:scale(1.25)}}
+button{transition:transform .25s var(--spring),filter .2s,box-shadow .2s;position:relative;overflow:hidden}button:hover{filter:brightness(1.12)}button:active{transform:scale(.88)}
+#send{box-shadow:0 0 0 0 #00a88488;animation:pulse 2.5s infinite}@keyframes pulse{70%{box-shadow:0 0 0 12px #00a88400}}
+#mic.rec{background:#e53935;animation:rec 1s infinite}@keyframes rec{50%{transform:scale(1.18)}}
+.ripple{position:absolute;border-radius:50%;background:#ffffff55;transform:scale(0);animation:rp .6s linear;pointer-events:none}@keyframes rp{to{transform:scale(4);opacity:0}}
+.rx span{animation:pop .4s var(--spring)}.picker{animation:pop .3s var(--spring)}.picker span{transition:transform .2s var(--spring)}.picker span:hover{transform:scale(1.5) translateY(-4px)}
+.msg img{transition:transform .3s var(--ease);cursor:zoom-in}.msg img:active{transform:scale(1.04)}
+#empty{background:radial-gradient(circle at 50% 40%,#12303a,transparent 60%);font-size:18px}
+.msgs{scroll-behavior:smooth;background-image:radial-gradient(#ffffff08 1px,transparent 1px);background-size:22px 22px}
+.swipe{transition:transform .2s var(--ease)}
+.typing{display:inline-flex;gap:3px}.typing i{width:6px;height:6px;border-radius:50%;background:#8696a0;animation:ty 1s infinite}.typing i:nth-child(2){animation-delay:.15s}.typing i:nth-child(3){animation-delay:.3s}@keyframes ty{50%{transform:translateY(-5px)}}
+::view-transition-old(root),::view-transition-new(root){animation-duration:.28s}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}}
 </style></head><body>
 <div id="login"><h1>Bamba</h1><button id="gbtn" style="font-size:18px;padding:12px 24px">تسجيل الدخول بجيميل</button><small id="lerr" style="color:#f66"></small></div>
 <div id="app">
@@ -84,13 +112,13 @@ chats.filter(c=>prefs.arch.includes(c.id)===showArch&&title(c).toLowerCase().inc
 .sort((a,b)=>(prefs.pins.includes(b.id)-prefs.pins.includes(a.id))||((b.lastAt?.seconds||0)-(a.lastAt?.seconds||0)))
 .forEach(c=>{const d=document.createElement('div');d.className='item';const un=(c.unread&&c.unread[U.uid])||0;
 d.innerHTML=`<div class="av" style="background:${colr(c.id)}">${ini(title(c))}</div><div class="t"><b>${prefs.pins.includes(c.id)?'📌 ':''}${esc(title(c))}</b><small>${esc(c.lastMsg||'')}</small></div>${un?`<span class="badge">${un}</span>`:''}`;
-d.onclick=()=>open(c.id);L.appendChild(d)})}
+d.style.setProperty('--i',Math.min(L.children.length,12));d.onclick=()=>open(c.id);L.appendChild(d)})}
 const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 $('q').oninput=renderList;$('tabAll').onclick=()=>{showArch=false;renderList()};$('tabArch').onclick=()=>{showArch=true;renderList()};
-function open(id){cur=chats.find(c=>c.id===id);document.body.classList.add('chat');$('empty').style.display='none';$('chat').style.display='flex';
+function open(id){cur=chats.find(c=>c.id===id);const vt=document.startViewTransition?f=>document.startViewTransition(f):f=>f();vt(()=>document.body.classList.add('chat'));$('empty').style.display='none';$('chat').style.display='flex';
 $('ctitle').textContent=title(cur);$('cav').textContent=ini(title(cur));$('cav').style.background=colr(cur.id);replyTo=null;editing=null;$('rbar').style.display='none';
 lastSeen=0;if(unsubM)unsubM();unsubM=onSnapshot(query(collection(db,'chats',id,'messages'),orderBy('ts')),s=>{msgsCache=s.docs.map(d=>({id:d.id,...d.data()}));const last=msgsCache[msgsCache.length-1];if(last&&last.from!==U.uid&&msgsCache.length>lastSeen&&lastSeen)ding();lastSeen=msgsCache.length;renderMsgs();markRead()})}
-$('back').onclick=()=>document.body.classList.remove('chat');
+$('back').onclick=()=>{const f=()=>document.body.classList.remove('chat');document.startViewTransition?document.startViewTransition(f):f()};
 $('pin').onclick=()=>{const i=prefs.pins.indexOf(cur.id);i<0?prefs.pins.push(cur.id):prefs.pins.splice(i,1);save();renderList()};
 $('arch').onclick=()=>{const i=prefs.arch.indexOf(cur.id);i<0?prefs.arch.push(cur.id):prefs.arch.splice(i,1);save();renderList()};
 $('msearch').oninput=renderMsgs;
@@ -128,16 +156,4 @@ const c=document.createElement('canvas');c.width=im.width*k;c.height=im.height*k
 await post({image:c.toDataURL('image/jpeg',.7)},'📷 صورة');e.target.value=''};
 let rec=null,chunks=[],tmr;
 $('mic').onclick=async()=>{if(rec){rec.stop();return}try{const st=await navigator.mediaDevices.getUserMedia({audio:true});rec=new MediaRecorder(st,{audioBitsPerSecond:24000});chunks=[];
-rec.ondataavailable=e=>chunks.push(e.data);$('mic').textContent='⏹';tmr=setTimeout(()=>rec&&rec.stop(),60000);
-rec.onstop=()=>{clearTimeout(tmr);st.getTracks().forEach(t=>t.stop());$('mic').textContent='🎤';const b=new Blob(chunks,{type:rec.mimeType});rec=null;
-const r=new FileReader();r.onload=()=>{if(r.result.length>900000)return alert('التسجيل طويل');post({audio:r.result},'🎤 رسالة صوتية')};r.readAsDataURL(b)}}catch(e){alert('مفيش إذن للمايك')}};
-$('newc').onclick=()=>{$('derr').textContent='';dlg.showModal()};
-async function byEmail(e){const s=await getDocs(query(collection(db,'users'),where('email','==',e.trim().toLowerCase())));return s.docs[0]?{uid:s.docs[0].id}:null}
-$('goDm').onclick=async()=>{const o=await byEmail($('email').value);if(!o)return $('derr').textContent='الشخص ده لسه مسجلش في Bamba';
-const id=[U.uid,o.uid].sort().join('_');if(!(await getDoc(doc(db,'chats',id))).exists())await setDoc(doc(db,'chats',id),{members:[U.uid,o.uid].sort(),isGroup:false,lastMsg:'',lastAt:serverTimestamp(),unread:{}});
-dlg.close();setTimeout(()=>open(id),600)};
-$('goGrp').onclick=async()=>{const ms=[U.uid];for(const e of $('gemails').value.split(',').filter(x=>x.trim())){const o=await byEmail(e);if(!o)return $('derr').textContent='مش لاقي: '+e;ms.push(o.uid)}
-if(!$('gname').value.trim())return $('derr').textContent='اكتب اسم الجروب';
-const r=await addDoc(collection(db,'chats'),{members:[...new Set(ms)],isGroup:true,name:$('gname').value.trim(),createdBy:U.uid,lastMsg:'',lastAt:serverTimestamp(),unread:{}});dlg.close();setTimeout(()=>open(r.id),600)};
-const dlg=$('dlg');
-</script></body></html>
+rec.ondataavailable=e=>chunks.push(e.data);$('mic').textContent='⏹';$('mic').cla
