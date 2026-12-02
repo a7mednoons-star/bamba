@@ -163,6 +163,14 @@ dialog textarea{width:100%;background:var(--card);color:inherit;border:1px solid
 .chk{display:flex;align-items:center;gap:10px;background:var(--card);border-radius:12px;padding:10px 12px;margin:6px 0}.chk input{width:20px;height:20px;accent-color:var(--acc2);padding:0}
 #pfnote{display:none;background:#ff5d8f22;border:1px solid #ff5d8f66;color:var(--tx);border-radius:14px;padding:10px 12px;margin:6px 0;font-size:14px}
 #gierr,#geerr,#gperr,#rverr{color:#ff6b7f;margin-top:6px;font-size:14px}
+.avw{position:relative;display:inline-flex;flex:none}.dotg{position:absolute;bottom:-1px;inset-inline-end:-1px;width:14px;height:14px;border-radius:50%;background:#3ddc84;border:2.5px solid var(--panel);box-shadow:0 0 8px #3ddc8488}
+#ctitle small{display:block;font-weight:400;font-size:11px;color:var(--mut);min-height:13px}#csub.on{color:#3ddc84}
+#sfoot{display:flex;flex-wrap:wrap;gap:8px;align-items:center;padding:8px 12px max(12px,env(safe-area-inset-bottom));background:#000;position:relative;z-index:3}
+#sfoot .rx6{display:flex;gap:4px;width:100%;justify-content:center}#sfoot .rx6 button{font-size:24px;width:44px;height:44px;border-radius:50%;background:#ffffff14}
+#sfoot input{flex:1;background:#ffffff22;color:#fff;border-radius:22px}#sfoot .ib{color:#fff}
+.sv-eye{color:#fff;background:#ffffff1f;border-radius:20px;padding:8px 18px;font-size:15px}.sv-eye .i{width:18px;height:18px}
+.vwr{display:flex;align-items:center;gap:10px}.vwr .nmw{flex:1;min-width:0}.vwr .rr{font-size:20px}
+.reply.st2{border-inline-start-color:var(--acc2)}
 </style></head>
 <body>
 <svg width="0" height="0" style="position:absolute"><defs>
@@ -194,6 +202,7 @@ dialog textarea{width:100%;background:var(--card);color:inherit;border:1px solid
 <symbol id="i-shield" viewBox="0 0 24 24"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="M9 12l2 2 4-4"/></symbol>
 <symbol id="i-user" viewBox="0 0 24 24"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></symbol>
 <symbol id="i-ban" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M4.9 4.9l14.2 14.2"/></symbol>
+<symbol id="i-eye" viewBox="0 0 24 24"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8S1 12 1 12z"/><circle cx="12" cy="12" r="3"/></symbol>
 <symbol id="i-flag" viewBox="0 0 24 24"><path d="M4 22V4M4 4h13l-2 4 2 4H4"/></symbol>
 <symbol id="i-copy" viewBox="0 0 24 24"><rect x="9" y="9" width="12" height="12" rx="2"/><path d="M5 15H4a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1h10a1 1 0 0 1 1 1v1"/></symbol>
 <symbol id="i-more" viewBox="0 0 24 24"><circle cx="12" cy="5" r="1.4"/><circle cx="12" cy="12" r="1.4"/><circle cx="12" cy="19" r="1.4"/></symbol>
@@ -220,7 +229,7 @@ dialog textarea{width:100%;background:var(--card);color:inherit;border:1px solid
 <dialog id="pv"><img id="pvimg" alt=""><input id="pvcap" placeholder="اكتب تعليق (اختياري)" autocomplete="off" style="margin-top:10px"><div class="row"><button class="btn g" id="pvx" data-ic="x">إلغاء</button><button class="btn" id="pvsend" data-ic="send">إرسال</button></div></dialog>
 <dialog id="pf"><h3 data-ic="user" id="pft">ملفك الشخصي</h3><div id="pfnote"></div><div class="pfav" id="pfav"></div><button class="btn g" id="pfphoto" data-ic="image">تغيير الصورة</button><input type="file" id="pffile" accept="image/*" hidden>
 <input id="pfname" placeholder="الاسم الظاهر" maxlength="40"><input id="pfuser" placeholder="اسم المستخدم (إنجليزي، أرقام، _ .)" maxlength="20" dir="ltr" autocapitalize="none" autocomplete="off"><input id="pfbio" placeholder="نبذة عنك (بايو)" maxlength="200">
-<div class="lbl" id="pftl" data-ic="shield">الموثوقين عندك (يشوفوا قصصك)</div><div class="trl" id="pftr"></div>
+<label class="chk"><input type="checkbox" id="pfhide"> إخفاء حالة الاتصال وآخر ظهور (وهتبطل تشوف بتاعة غيرك)</label><div class="lbl" id="pftl" data-ic="shield">الموثوقين عندك (يشوفوا قصصك)</div><div class="trl" id="pftr"></div>
 <button class="btn g" id="pffb" data-ic="shield">رسالة للمطوّر</button><button class="btn" id="pfsave" data-ic="check">حفظ</button><button class="btn g" id="pfcancel" data-ic="x">إغلاق</button><div id="pferr"></div></dialog>
 <dialog id="pu"><div class="pfu"><div class="pfav" id="puav"></div><h3 id="punm"></h3><div class="un" id="puun"></div><div class="bio" id="pubio"></div></div>
 <button class="btn" id="putrust" data-ic="shield">إضافة للموثوقين</button><button class="btn g" id="publ" data-ic="ban">حظر</button><button class="btn g" id="purp" data-ic="flag">إبلاغ</button><button class="btn g" id="puclose" data-ic="x">إغلاق</button><div id="puerr" style="color:#ff6b6b;margin-top:6px"></div></dialog>
@@ -242,7 +251,8 @@ dialog textarea{width:100%;background:var(--card);color:inherit;border:1px solid
 <dialog id="ge"><h3 data-ic="edit">بيانات الجروب</h3><input id="gename" placeholder="اسم الجروب" maxlength="60"><textarea id="gedesc" maxlength="200" placeholder="وصف الجروب"></textarea><input id="geun" placeholder="يوزر للجروب (اختياري)" dir="ltr" autocapitalize="none" maxlength="20"><button class="btn" id="gesave" data-ic="check">حفظ</button><button class="btn g" id="gex" data-ic="x">إلغاء</button><div id="geerr"></div></dialog>
 <dialog id="gp"><h3 data-ic="shield" id="gpt">صلاحيات الأدمن</h3><label class="chk"><input type="checkbox" id="gp1"> طرد الأعضاء</label><label class="chk"><input type="checkbox" id="gp2"> تعديل بيانات الجروب ورابطه</label><label class="chk"><input type="checkbox" id="gp3"> إعطاء ألقاب للأعضاء</label><button class="btn" id="gpsave" data-ic="check">حفظ</button><button class="btn g" id="gpx" data-ic="x">إلغاء</button><div id="gperr"></div></dialog>
 <dialog id="rv"><h3 data-ic="ban">سحب اسم المستخدم</h3><div class="rpt" id="rvt"></div><textarea id="rvx" maxlength="250"></textarea><button class="btn" id="rvgo" data-ic="send">سحب وإرسال الرسالة</button><button class="btn g" id="rvx2" data-ic="x">إلغاء</button><div id="rverr"></div></dialog>
-<div id="sv"><div id="sbars"></div><div id="shead"></div><div id="sbody"></div></div>
+<div id="sv"><div id="sbars"></div><div id="shead"></div><div id="sbody"></div><div id="sfoot"></div></div>
+<dialog id="svw"><h3 data-ic="eye">شافوا القصة</h3><div class="trl" id="svwl"></div><button class="btn g" id="svwx" data-ic="x">إغلاق</button></dialog>
 <dialog id="dlg"><h3 data-ic="chat">شات جديد</h3><input id="email" placeholder="اسم مستخدم الشخص (مثلاً ahmed_1)" dir="ltr" autocapitalize="none"><button class="btn" id="goDm" data-ic="user">شات فردي</button><hr>
 <h3 data-ic="users">جروب جديد</h3><input id="gname" placeholder="اسم الجروب"><input id="gemails" placeholder="أسماء المستخدمين مفصولة بفاصلة" dir="ltr" autocapitalize="none"><button class="btn" id="goGrp" data-ic="users">إنشاء جروب</button><hr><h3 data-ic="plus">انضم لجروب</h3><input id="joinin" placeholder="رابط الدعوة أو @يوزر الجروب" dir="ltr" autocapitalize="none"><button class="btn" id="goJoin" data-ic="plus">انضمام</button><button class="btn g" onclick="dlg.close()" data-ic="x">إغلاق</button><div id="derr"></div></dialog>
 <script type="module">
@@ -289,14 +299,14 @@ if(showArch){const h=document.createElement('div');h.className='arch-h';h.innerH
 chats.filter(c=>prefs.arch.includes(c.id)===showArch&&!clearedC(c)&&title(c).toLowerCase().includes(f))
 .sort((a,b)=>(prefs.pins.includes(b.id)-prefs.pins.includes(a.id))||((b.lastAt?.seconds||0)-(a.lastAt?.seconds||0)))
 .forEach(c=>{const d=document.createElement('div');d.className='item';const un=(c.unread&&c.unread[U.uid])||0;
-d.innerHTML=`${c.isGroup?`<div class="av" style="background:${colr(c.id)}">${ini(title(c))}</div>`:avatar(otherOf(c))}<div class="t"><b>${esc(title(c))}${c.isGroup?'':badge(otherOf(c))}</b><small>${!c.isGroup&&blocked.has(otherOf(c))?'محظور':esc(c.lastMsg||'')}</small></div><div class="ix">${prefs.pins.includes(c.id)?ic('pin'):''}${un?`<span class="badge">${un}</span>`:''}</div>`;
+d.innerHTML=`${c.isGroup?`<div class="av" style="background:${colr(c.id)}">${ini(title(c))}</div>`:'<span class="avw">'+avatar(otherOf(c))+(onl(otherOf(c))?'<i class="dotg"></i>':'')+'</span>'}<div class="t"><b>${esc(title(c))}${c.isGroup?'':badge(otherOf(c))}</b><small>${!c.isGroup&&blocked.has(otherOf(c))?'محظور':esc(c.lastMsg||'')}</small></div><div class="ix">${prefs.pins.includes(c.id)?ic('pin'):''}${un?`<span class="badge">${un}</span>`:''}</div>`;
 d.style.setProperty('--i',Math.min(L.children.length,12));if(!seenItems.has(c.id)){seenItems.add(c.id);d.classList.add('in')}d.onclick=()=>{if(d._lp){d._lp=false;return}open(c.id)};{let tm=null;const cl=()=>clearTimeout(tm);d.addEventListener('pointerdown',()=>{d._lp=false;tm=setTimeout(()=>{d._lp=true;if(navigator.vibrate)navigator.vibrate(15);openSheet(c)},520)});['pointerup','pointerleave','pointercancel','pointermove'].forEach(ev=>d.addEventListener(ev,cl));d.addEventListener('contextmenu',e=>{e.preventDefault();d._lp=true;openSheet(c)})}L.appendChild(d)})}
 const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 $('q').oninput=renderList;function setArch(v){showArch=v;renderList()}$('brand').onclick=()=>setArch(!showArch);const clearedC=c=>{const t=c.clearedAt&&c.clearedAt[U.uid];return !!t&&(c.lastAt?.seconds||0)*1000<=t};
 function open(id){cur=chats.find(c=>c.id===id);const vt=document.startViewTransition&&innerWidth<=700?f=>document.startViewTransition(f):f=>f();vt(()=>document.body.classList.add('chat'));$('empty').style.display='none';$('chat').style.display='flex';
-$('ctitle').innerHTML=esc(title(cur))+(cur.isGroup?'':badge(otherOf(cur)));if(!cur.isGroup&&users[otherOf(cur)]&&users[otherOf(cur)].photo){$('cav').innerHTML=`<img src="${esc(users[otherOf(cur)].photo)}" style="width:100%;height:100%;border-radius:50%;object-fit:cover">`;$('cav').style.background=''}else{$('cav').textContent=ini(title(cur));$('cav').style.background=colr(cur.id)}$('cav').onclick=$('ctitle').onclick=()=>{if(!cur.isGroup)openUser(otherOf(cur),cur.id);else openGroup()};replyTo=null;editing=null;$('rbar').style.display='none';
-lastSeen=0;updBlockUI();subMsgs(id)}
-function subMsgs(id){if(unsubM)unsubM();unsubM=onSnapshot(query(collection(db,'chats',id,'messages'),orderBy('ts')),s=>{if(!cur||cur.id!==id)return;{const ca=cur.clearedAt&&cur.clearedAt[U.uid];msgsCache=s.docs.map(d=>({id:d.id,...d.data()})).filter(m=>!ca||!m.ts||m.ts.seconds*1000>ca)}const last=msgsCache[msgsCache.length-1];if(last&&last.from!==U.uid&&msgsCache.length>lastSeen&&lastSeen)ding();lastSeen=msgsCache.length;try{renderMsgs()}catch(e){console.error(e)}markRead()},e=>{console.error(e);setTimeout(()=>{if(cur&&cur.id===id)subMsgs(id)},2000)})}
+$('ctitle').innerHTML=esc(title(cur))+(cur.isGroup?'':badge(otherOf(cur)))+'<small id="csub"></small>';if(!cur.isGroup&&users[otherOf(cur)]&&users[otherOf(cur)].photo){$('cav').innerHTML=`<img src="${esc(users[otherOf(cur)].photo)}" style="width:100%;height:100%;border-radius:50%;object-fit:cover">`;$('cav').style.background=''}else{$('cav').textContent=ini(title(cur));$('cav').style.background=colr(cur.id)}$('cav').onclick=$('ctitle').onclick=()=>{if(!cur.isGroup)openUser(otherOf(cur),cur.id);else openGroup()};replyTo=null;editing=null;$('rbar').style.display='none';
+lastSeen=0;updBlockUI();subMsgs(id);watchChat()}
+function subMsgs(id){if(unsubM)unsubM();unsubM=onSnapshot(query(collection(db,'chats',id,'messages'),orderBy('ts')),s=>{if(!cur||cur.id!==id)return;{const ca=cur.clearedAt&&cur.clearedAt[U.uid];msgsCache=s.docs.map(d=>({id:d.id,...d.data()})).filter(m=>!ca||!m.ts||m.ts.seconds*1000>ca)}const last=msgsCache[msgsCache.length-1];if(last&&last.from!==U.uid&&msgsCache.length>lastSeen&&lastSeen)ding();lastSeen=msgsCache.length;if(last&&last.from!==U.uid&&last.id!==lastMid){lastMid=last.id;delete typSeen[last.from];paintSub()}try{renderMsgs()}catch(e){console.error(e)}markRead()},e=>{console.error(e);setTimeout(()=>{if(cur&&cur.id===id)subMsgs(id)},2000)})}
 $('back').onclick=()=>{const f=()=>document.body.classList.remove('chat');document.startViewTransition&&innerWidth<=700?document.startViewTransition(f):f()};
 $('pin').onclick=()=>{const i=prefs.pins.indexOf(cur.id);i<0?prefs.pins.push(cur.id):prefs.pins.splice(i,1);save();renderList()};
 $('arch').onclick=()=>{const i=prefs.arch.indexOf(cur.id);i<0?prefs.arch.push(cur.id):prefs.arch.splice(i,1);save();renderList()};
@@ -367,7 +377,7 @@ async function post(p,preview){if(editing){await updateDoc(doc(db,'chats',cur.id
 const data={from:U.uid,ts:serverTimestamp(),readBy:[U.uid],...p};if(replyTo)data.replyTo=replyTo;replyTo=null;$('rbar').style.display='none';
 try{await addDoc(collection(db,'chats',cur.id,'messages'),data)}catch(e){alert(e.code==='permission-denied'?'مش قادر تبعت الرسالة دي (الشات محظور أو الحساب موقوف)':(e.message||e));return}const up={lastMsg:preview,lastAt:serverTimestamp()};
 cur.members.forEach(m=>{if(m!==U.uid)up['unread.'+m]=((cur.unread||{})[m]||0)+1});await updateDoc(doc(db,'chats',cur.id),up)}
-const morph=()=>$('compose').classList.toggle('has',!!$('txt').value.trim());$('txt').addEventListener('input',morph);
+const morph=()=>$('compose').classList.toggle('has',!!$('txt').value.trim());$('txt').addEventListener('input',morph);$('txt').addEventListener('input',()=>{if(!cur||editing||!$('txt').value.trim()||(cur.isGroup&&cur.members.length>10))return;const n=Date.now();if(n-lastTypW<4000)return;lastTypW=n;setDoc(doc(db,'chats',cur.id,'typing',U.uid),{ts:serverTimestamp()}).catch(()=>{})});
 $('send').onclick=async()=>{const t=$('txt').value.trim();if(!t)return;$('txt').value='';morph();await post({text:t},t)};
 $('txt').onkeydown=e=>{if(e.key==='Enter')$('send').click()};
 $('img').onclick=()=>$('file').click();
@@ -421,7 +431,7 @@ async function renderTrusted(){const box=$('pftr');box.innerHTML='';try{const sn
 for(const d of sn.docs){if(!users[d.id]){try{const p=await getDoc(doc(db,'profiles',d.id));users[d.id]=p.data()||{name:'مستخدم'}}catch(e){users[d.id]={name:'مستخدم'}}}
 const row=document.createElement('div');row.innerHTML=`${avatar(d.id)}<b>${esc(users[d.id].name||'')} <small style="color:var(--mut);direction:ltr;display:inline-block">@${esc(users[d.id].username||'')}</small></b><button>إزالة</button>`;
 row.querySelector('button').onclick=async()=>{await setTrust(d.id,false);row.remove()};box.appendChild(row)}}catch(e){box.textContent='تعذر التحميل'}}
-function openProfile(onboard){pfOnboard=onboard;const p=myProf||{};$('pfname').value=p.name||U.displayName||'';$('pfuser').value=p.username||(isAdm()?'yato':'');$('pfbio').value=p.bio||'';pfPhoto=p.photo||'';$('pferr').textContent='';
+function openProfile(onboard){pfOnboard=onboard;const p=myProf||{};$('pfname').value=p.name||U.displayName||'';$('pfuser').value=p.username||(isAdm()?'yato':'');$('pfbio').value=p.bio||'';pfPhoto=p.photo||'';$('pferr').textContent='';$('pfhide').checked=!!prefs.hide;
 $('pft').lastChild.textContent=onboard?' أهلاً! اختار اسمك واسم المستخدم':' ملفك الشخصي';$('pfcancel').style.display=onboard?'none':'';$('pftl').style.display=$('pftr').style.display=onboard?'none':'';
 pfPaint();if(!onboard)renderTrusted();if(!$('pf').open)$('pf').showModal();$('pfnote').style.display=onboard&&noticeInfo?'block':'none';$('pfnote').textContent=noticeInfo?noticeInfo.text:'';return new Promise(res=>{pfResolve=res;if(!onboard)res()})}
 $('pf').addEventListener('cancel',e=>{if(pfOnboard)e.preventDefault()});
@@ -466,8 +476,8 @@ $('spost').onclick=async()=>{const t=$('stxt').value.trim();if(!t&&!sImg)return 
 try{$('spost').disabled=true;const d={ts:serverTimestamp(),exp:Date.now()+864e5,text:t,bg:sBg};if(sImg){d.image=sImg.url;d.iw=sImg.w;d.ih=sImg.h}await addDoc(collection(db,'stories',U.uid,'items'),d);$('sd').close()}catch(e){$('sderr').textContent='خطأ: '+(e.code||'')+' '+e.message}finally{$('spost').disabled=false}};
 let svOwner=null,svItems=[],svIdx=0,svTimer=null;
 function openStory(o){svOwner=o;svItems=liveItems(o).slice().sort((a,b)=>a.exp-b.exp);if(!svItems.length)return;const first=svItems.findIndex(i=>!(prefs.seen||{})[i.id]);svIdx=first<0?0:first;$('sv').classList.add('on');showStory()}
-function closeStory(){clearTimeout(svTimer);$('sv').classList.remove('on');$('sbody').innerHTML='';renderStories()}
-function showStory(){clearTimeout(svTimer);const it=svItems[svIdx];if(!it)return closeStory();prefs.seen=prefs.seen||{};prefs.seen[it.id]=1;save();
+function closeStory(){clearTimeout(svTimer);$('sfoot').innerHTML='';$('sv').classList.remove('on');$('sbody').innerHTML='';renderStories()}
+function showStory(){clearTimeout(svTimer);const it=svItems[svIdx];if(!it)return closeStory();prefs.seen=prefs.seen||{};const firstView=!prefs.seen[it.id];prefs.seen[it.id]=1;save();if(firstView&&svOwner!==U.uid)markView(it,'').catch(()=>{});
 const p=users[svOwner]||{};const dur=it.image?6:5;
 $('sbars').innerHTML=svItems.map((_,i)=>`<i class="${i<svIdx?'done':i===svIdx?'cur':''}" ${i===svIdx?`style="--d:${dur}s"`:''}><b></b></i>`).join('');
 const t=it.ts?new Date(it.ts.seconds*1000).toLocaleTimeString([],{hour:'2-digit',minute:'2-digit'}):'';
@@ -475,7 +485,7 @@ $('shead').innerHTML=`${avatar(svOwner)}<b>${esc(svOwner===U.uid?'قصتي':(p.n
 $('sx').onclick=closeStory;const dl=$('sdel');if(dl)dl.onclick=async()=>{if(!confirm('حذف القصة دي؟'))return;clearTimeout(svTimer);try{await deleteDoc(doc(db,'stories',U.uid,'items',it.id))}catch(e){}svItems.splice(svIdx,1);if(!svItems.length)closeStory();else{svIdx=Math.min(svIdx,svItems.length-1);showStory()}};
 $('sbody').innerHTML=(it.image?`<img src="${it.image}" alt="">${it.text?`<div class="cap">${esc(it.text)}</div>`:''}`:`<div class="txt" style="background:${BGS[it.bg||0]}">${esc(it.text)}</div>`)+'<div class="zl"></div><div class="zr"></div>';
 $('sbody').querySelector('.zl').onclick=()=>{svIdx=Math.max(0,svIdx-1);showStory()};$('sbody').querySelector('.zr').onclick=nextStory;
-svTimer=setTimeout(nextStory,dur*1000)}
+svTimer=setTimeout(nextStory,dur*1000);storyExtras(it,dur)}
 function nextStory(){if(svIdx>=svItems.length-1)return closeStory();svIdx++;showStory()}
 $('lb').onclick=()=>$('lb').close();
 
@@ -504,6 +514,7 @@ function startMod(){modUnsubs.forEach(f=>f());modUnsubs=[];
 modUnsubs.push(onSnapshot(collection(db,'blocks',U.uid,'list'),s=>{blocked=new Set(s.docs.map(d=>d.id));renderList();updBlockUI()},e=>console.error(e)));
 modUnsubs.push(onSnapshot(doc(db,'bans',U.uid),s=>{banInfo=s.exists()?s.data():null;paintBan()},e=>console.error(e)));
 modUnsubs.push(onSnapshot(doc(db,'appeals',U.uid),s=>{appealInfo=s.exists()?s.data():null;paintBan()},e=>console.error(e)));
+startPresence();
 modUnsubs.push(onSnapshot(doc(db,'notices',U.uid),s=>{noticeInfo=s.exists()?s.data():null;checkForced()},e=>console.error(e)));
 modUnsubs.push(onSnapshot(doc(db,'profiles',U.uid),s=>{if(s.exists()){myProf=s.data();users[U.uid]=myProf;setMyAv()}checkForced()},e=>console.error(e)));
 {const jp=new URLSearchParams(location.search).get('join');if(jp&&/^[a-z0-9]{16}$/.test(jp)){history.replaceState(null,'',location.pathname);joinGroup('c_'+jp)}}
@@ -589,7 +600,7 @@ try{const b=writeBatch(db);b.delete(doc(db,'usernames',p.username));b.set(doc(db
 const gOwner=c=>c.owner||c.createdBy||'';
 const isGAdmin=(c,u)=>!!(c.admins&&c.admins[u]);
 const gPerm=(c,u,p)=>u===gOwner(c)||!!(c.admins&&c.admins[u]&&c.admins[u][p]);
-function leaveView(){cur=null;document.body.classList.remove('chat');$('chat').style.display='none';$('empty').style.display='flex';if($('gi').open)$('gi').close()}
+function leaveView(){if(typUnsub){typUnsub();typUnsub=null}if(presUnsub){presUnsub();presUnsub=null}cur=null;document.body.classList.remove('chat');$('chat').style.display='none';$('empty').style.display='flex';if($('gi').open)$('gi').close()}
 const gLink=c=>location.origin+location.pathname+'?join='+c.invite;
 async function openGroup(){const c=cur;if(!c||!c.isGroup)return;await Promise.all(c.members.map(ensureProfile));$('gierr').textContent='';paintGroup();if(!$('gi').open)$('gi').showModal()}
 function paintGroup(){const c=cur;if(!c||!c.isGroup)return;const me=U.uid,isO=me===gOwner(c),canE=gPerm(c,me,'edit');
@@ -615,7 +626,7 @@ try{const old=c.uname||'',b=writeBatch(db);
 if(un!==old){if(un){const ex=await getDoc(doc(db,'invites','n_'+un));if(ex.exists())return er.textContent='يوزر الجروب ده مأخوذ';b.set(doc(db,'invites','n_'+un),{chatId:c.id,name})}if(old)b.delete(doc(db,'invites','n_'+old))}
 b.set(doc(db,'chats',c.id),{name,desc,uname:un},{merge:true});
 if(name!==c.name){if(c.invite)b.set(doc(db,'invites','c_'+c.invite),{chatId:c.id,name},{merge:true});if(un&&un===old)b.set(doc(db,'invites','n_'+un),{chatId:c.id,name},{merge:true})}
-await b.commit();$('ge').close();$('ctitle').textContent=name}catch(e){er.textContent='خطأ: '+(e.code||e.message)}};
+await b.commit();$('ge').close();$('ctitle').firstChild.textContent=name}catch(e){er.textContent='خطأ: '+(e.code||e.message)}};
 function memberSheet(u){const c=cur,me=U.uid,isO=me===gOwner(c),p=users[u]||{};$('mst').textContent=p.name||'';const B=$('msb');B.innerHTML='';
 const add=(icn,txt,fn,cls)=>{const b=document.createElement('button');b.className='btn g sh '+(cls||'');b.innerHTML=ic(icn)+txt;b.onclick=async()=>{$('msheet').close();try{await fn()}catch(e){alert('خطأ: '+(e.code||e.message))}};B.appendChild(b)};
 add('user','عرض الملف',()=>{$('gi').close();openUser(u,c.id)});
@@ -634,6 +645,50 @@ async function joinGroup(key){try{const d=await getDoc(doc(db,'invites',key));if
 if(!confirm('تنضم لجروب «'+name+'»؟'))return;const b=writeBatch(db),jd=doc(db,'joins',chatId+'_'+U.uid);b.set(jd,{chatId,key});b.update(doc(db,'chats',chatId),{members:arrayUnion(U.uid)});await b.commit();deleteDoc(jd).catch(()=>{});openWhenReady(chatId)}catch(e){alert('مقدرتش أنضم: '+(e.code||e.message))}}
 function parseJoin(v){v=v.trim();let m=v.match(/[?&]join=([a-z0-9]{16})/i);if(m)return 'c_'+m[1].toLowerCase();m=v.match(/^c_[a-z0-9]{16}$/i);if(m)return v.toLowerCase();v=v.replace(/^@/,'').toLowerCase();return UNRE.test(v)?'n_'+v:null}
 $('goJoin').onclick=async()=>{const k=parseJoin($('joinin').value);if(!k)return $('derr').textContent='اكتب رابط الدعوة أو @يوزر الجروب';$('derr').textContent='';await joinGroup(k)};
+
+// ===== phase 4: story views/reactions/replies, presence, typing =====
+let lastMid=null,pres={},lastOn=null,myBeat=0,beatTimer=null,presTimer=null,presUnsub=null,typUnsub=null,typSeen={},lastTypW=0,presInit=false;
+const pTime=p=>p?tms(p.ts):0;
+const onl=u=>!prefs.hide&&!!pres[u]&&pres[u].on===true&&!pres[u].hide&&Date.now()-pTime(pres[u])<200000;
+function fmtLast(ms){const d=new Date(ms),n=new Date(),t=d.toLocaleTimeString('ar-EG',{hour:'2-digit',minute:'2-digit'});if(d.toDateString()===n.toDateString())return 'النهارده '+t;const y=new Date(n-864e5);if(d.toDateString()===y.toDateString())return 'امبارح '+t;return d.toLocaleDateString('ar-EG',{day:'numeric',month:'short'})}
+function beat(force){if(!U)return;const on=!document.hidden;if(!force&&!on&&lastOn===false)return;if(!force&&on===lastOn&&Date.now()-myBeat<100000)return;lastOn=on;myBeat=Date.now();
+const d=prefs.hide?{ts:0,on:false,hide:true}:{ts:serverTimestamp(),on,hide:false};setDoc(doc(db,'presence',U.uid),d).catch(()=>{})}
+async function refreshPres(){if(!U||prefs.hide)return;const us=[...new Set(chats.filter(c=>!c.isGroup).map(otherOf))].slice(0,25);
+await Promise.all(us.map(async u=>{try{const d=await getDoc(doc(db,'presence',u));pres[u]=d.exists()?d.data():null}catch(e){pres[u]=null}}));renderList();paintSub()}
+function startPresence(){clearInterval(beatTimer);clearInterval(presTimer);beat(true);beatTimer=setInterval(()=>beat(false),120000);presTimer=setInterval(()=>{if(!document.hidden)refreshPres()},300000);setTimeout(refreshPres,2500);
+if(!presInit){presInit=true;document.addEventListener('visibilitychange',()=>{beat(true);if(!document.hidden)refreshPres()})}}
+$('pfhide').onchange=()=>{prefs.hide=$('pfhide').checked;save();beat(true);renderList();paintSub();if(!prefs.hide)refreshPres()};
+const typingNow=()=>Object.keys(typSeen).filter(u=>typSeen[u].exp>Date.now());
+function paintSub(){const el=$('csub');if(!el||!cur)return;let t='';const tn=typingNow();
+if(tn.length)t=(cur.isGroup?tn.map(u=>(users[u]||{}).name||'').join('، ')+' ':'')+'بيكتب...';
+else if(!cur.isGroup&&!prefs.hide){const u=otherOf(cur),p=pres[u];if(p&&!p.hide){if(onl(u))t='متصل';else if(pTime(p)>0)t='آخر ظهور '+fmtLast(pTime(p))}}
+el.textContent=t;el.className=(t==='متصل'||tn.length)?'on':''}
+function watchChat(){lastMid=null;paintSub();if(typUnsub){typUnsub();typUnsub=null}typSeen={};
+if(!(cur.isGroup&&cur.members.length>10)){let first=true;const id=cur.id;typUnsub=onSnapshot(collection(db,'chats',id,'typing'),s=>{if(!cur||cur.id!==id)return;s.docs.forEach(d=>{if(d.id===U.uid)return;const t=tms(d.data().ts),old=typSeen[d.id];if(first)typSeen[d.id]={ts:t,exp:0};else if(!old||old.ts!==t){typSeen[d.id]={ts:t,exp:Date.now()+6000};setTimeout(paintSub,6100)}});first=false;paintSub()},()=>{})}
+if(presUnsub){presUnsub();presUnsub=null}
+if(!cur.isGroup){const u=otherOf(cur);presUnsub=onSnapshot(doc(db,'presence',u),s=>{pres[u]=s.exists()?s.data():null;paintSub();renderList()},()=>{})}}
+// ---- story views, reactions, replies
+function markView(it,react){const d={ts:serverTimestamp()};if(react)d.react=react;return setDoc(doc(db,'stories',svOwner,'items',it.id,'views',U.uid),d,{merge:true})}
+function pauseBar(){const b=document.querySelector('#sbars i.cur b');if(b)b.style.animationPlayState='paused'}
+async function replyStory(it,text){const o=svOwner,id=[U.uid,o].sort().join('_');
+await setDoc(doc(db,'chats',id),{members:[U.uid,o].sort(),isGroup:false},{merge:true});
+const snip=(it.text||'قصة بصورة').slice(0,50);
+await addDoc(collection(db,'chats',id,'messages'),{from:U.uid,ts:serverTimestamp(),readBy:[U.uid],text,replyTo:{id:'story_'+it.id,text:'قصة: '+snip}});
+const un=((chats.find(c=>c.id===id)||{}).unread||{})[o]||0;await updateDoc(doc(db,'chats',id),{lastMsg:text,lastAt:serverTimestamp(),['unread.'+o]:un+1})}
+async function storyExtras(it,dur){const F=$('sfoot');F.innerHTML='';
+if(svOwner===U.uid){F.innerHTML=`<button class="sv-eye">${ic('eye')} <b>...</b></button>`;let docs=[];try{docs=(await getDocs(collection(db,'stories',U.uid,'items',it.id,'views'))).docs}catch(e){}
+if(svItems[svIdx]!==it)return;F.querySelector('b').textContent=docs.length;
+F.querySelector('button').onclick=async()=>{clearTimeout(svTimer);pauseBar();await Promise.all(docs.map(d=>ensureProfile(d.id)));const L=$('svwl');L.innerHTML='';
+if(!docs.length)L.innerHTML='<div><small>محدش شاف القصة لسه</small></div>';
+docs.map(d=>({id:d.id,...d.data()})).sort((a,b)=>tms(b.ts)-tms(a.ts)).forEach(v=>{const p=users[v.id]||{},r=document.createElement('div');r.className='vwr';r.innerHTML=`${avatar(v.id)}<div class="nmw"><b>${esc(p.name||'مستخدم')}${badge(v.id)}</b><small>${tms(v.ts)?fmtLast(tms(v.ts)):''}</small></div>${v.react?`<span class="rr">${esc(v.react)}</span>`:''}`;L.appendChild(r)});
+$('svw').showModal()};return}
+F.innerHTML=`<div class="rx6">${['❤️','😂','😮','😢','👏','🔥'].map(e=>`<button data-e="${e}">${e}</button>`).join('')}</div><input id="srep" placeholder="رد على القصة..." autocomplete="off"><button class="ib" id="srsend">${ic('send')}</button>`;
+F.querySelectorAll('.rx6 button').forEach(b=>b.onclick=()=>markView(it,b.dataset.e).then(()=>toast('اتبعت تفاعلك '+b.dataset.e)).catch(e=>toast('مقدرتش أبعت التفاعل')));
+const inp=$('srep');let sending=false;
+inp.onfocus=()=>{clearTimeout(svTimer);pauseBar()};inp.onblur=()=>setTimeout(()=>{if(!sending&&document.activeElement!==inp&&$('sv').classList.contains('on')&&!inp.value)showStory()},300);
+const go=async()=>{const t=inp.value.trim();if(!t||sending)return;sending=true;try{await replyStory(it,t);inp.value='';toast('اتبعت الرد في الشات');closeStory()}catch(e){toast('مقدرتش أبعت الرد');sending=false}};
+$('srsend').onclick=go;inp.onkeydown=e=>{if(e.key==='Enter')go()}}
+$('svwx').onclick=()=>$('svw').close();$('svw').addEventListener('close',()=>{if($('sv').classList.contains('on'))showStory()});
 const dlg=$('dlg');
 document.querySelectorAll('[data-ic]').forEach(b=>b.insertAdjacentHTML('afterbegin',ic(b.dataset.ic)));
 
