@@ -87,10 +87,10 @@ button{transition:transform .25s var(--spring),filter .2s,box-shadow .2s;positio
 <script type="module">
 import {initializeApp} from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
 import {getAuth,GoogleAuthProvider,signInWithPopup,onAuthStateChanged,signOut,setPersistence,browserLocalPersistence,signInWithRedirect,getRedirectResult} from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
-import {getFirestore,doc,setDoc,getDoc,getDocs,collection,query,where,onSnapshot,addDoc,updateDoc,orderBy,arrayUnion,serverTimestamp} from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
+import {initializeFirestore,doc,setDoc,getDoc,getDocs,collection,query,where,onSnapshot,addDoc,updateDoc,orderBy,arrayUnion,serverTimestamp} from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
 import {firebaseConfig} from "./config.js";
-const app=initializeApp(firebaseConfig),auth=getAuth(app),db=getFirestore(app);
-const $=id=>document.getElementById(id);let U=null,chats=[],cur=null,unsubM=null,replyTo=null,editing=null,showArch=false,users={},msgsCache=[];
+const app=initializeApp(firebaseConfig),auth=getAuth(app),db=initializeFirestore(app,{experimentalAutoDetectLongPolling:true});
+const $=id=>document.getElementById(id);let unsubC=null,U=null,chats=[],cur=null,unsubM=null,replyTo=null,editing=null,showArch=false,users={},msgsCache=[];
 const prefs=JSON.parse(localStorage.bamba||'{"pins":[],"arch":[],"light":false}');const save=()=>localStorage.bamba=JSON.stringify(prefs);
 document.body.classList.toggle('light',prefs.light);
 const prov=new GoogleAuthProvider();prov.setCustomParameters({prompt:'select_account'});
@@ -107,8 +107,8 @@ $('theme').onclick=()=>{prefs.light=!prefs.light;save();document.body.classList.
 onAuthStateChanged(auth,async u=>{$('splash').classList.add('gone');setTimeout(()=>$('splash').remove(),300);if(!u){$('login').style.display='flex';$('app').style.display='none';return}
 U=u;await setDoc(doc(db,'users',u.uid),{name:u.displayName||u.email,email:u.email.toLowerCase(),photo:u.photoURL||''},{merge:true});
 $('login').style.display='none';$('app').style.display='flex';$('me').src=u.photoURL||'';$('myname').textContent=u.displayName||u.email;
-onSnapshot(query(collection(db,'chats'),where('members','array-contains',u.uid)),async s=>{chats=s.docs.map(d=>({id:d.id,...d.data()}));
-for(const c of chats)for(const m of c.members)if(!users[m]){const d=await getDoc(doc(db,'users',m));users[m]=d.data()||{name:'?'}}renderList()})});
+window.__subChats=subChats;subChats();async function subChats(){if(unsubC)unsubC();unsubC=onSnapshot(query(collection(db,'chats'),where('members','array-contains',u.uid)),async s=>{chats=s.docs.map(d=>({id:d.id,...d.data()}));if(cur){const f=chats.find(c=>c.id===cur.id);if(f)cur=f}
+for(const c of chats)for(const m of c.members)if(!users[m]){const d=await getDoc(doc(db,'users',m));users[m]=d.data()||{name:'?'}}renderList()},e=>{console.error(e);setTimeout(subChats,3000)})}});
 const title=c=>c.isGroup?c.name:(users[c.members.find(m=>m!==U.uid)]||{}).name||'...';
 const ini=s=>(s||'?').trim()[0]?.toUpperCase();
 function renderList(){const f=$('q').value.toLowerCase();const L=$('list');L.innerHTML='';
@@ -121,7 +121,8 @@ const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;',
 $('q').oninput=renderList;$('tabAll').onclick=()=>{showArch=false;renderList()};$('tabArch').onclick=()=>{showArch=true;renderList()};
 function open(id){cur=chats.find(c=>c.id===id);const vt=document.startViewTransition?f=>document.startViewTransition(f):f=>f();vt(()=>document.body.classList.add('chat'));$('empty').style.display='none';$('chat').style.display='flex';
 $('ctitle').textContent=title(cur);$('cav').textContent=ini(title(cur));$('cav').style.background=colr(cur.id);replyTo=null;editing=null;$('rbar').style.display='none';
-lastSeen=0;if(unsubM)unsubM();unsubM=onSnapshot(query(collection(db,'chats',id,'messages'),orderBy('ts')),s=>{msgsCache=s.docs.map(d=>({id:d.id,...d.data()}));const last=msgsCache[msgsCache.length-1];if(last&&last.from!==U.uid&&msgsCache.length>lastSeen&&lastSeen)ding();lastSeen=msgsCache.length;renderMsgs();markRead()})}
+lastSeen=0;subMsgs(id)}
+function subMsgs(id){if(unsubM)unsubM();unsubM=onSnapshot(query(collection(db,'chats',id,'messages'),orderBy('ts')),s=>{if(!cur||cur.id!==id)return;msgsCache=s.docs.map(d=>({id:d.id,...d.data()}));const last=msgsCache[msgsCache.length-1];if(last&&last.from!==U.uid&&msgsCache.length>lastSeen&&lastSeen)ding();lastSeen=msgsCache.length;try{renderMsgs()}catch(e){console.error(e)}markRead()},e=>{console.error(e);setTimeout(()=>{if(cur&&cur.id===id)subMsgs(id)},2000)})}
 $('back').onclick=()=>{const f=()=>document.body.classList.remove('chat');document.startViewTransition?document.startViewTransition(f):f()};
 $('pin').onclick=()=>{const i=prefs.pins.indexOf(cur.id);i<0?prefs.pins.push(cur.id):prefs.pins.splice(i,1);save();renderList()};
 $('arch').onclick=()=>{const i=prefs.arch.indexOf(cur.id);i<0?prefs.arch.push(cur.id):prefs.arch.splice(i,1);save();renderList()};
@@ -174,6 +175,7 @@ $('goGrp').onclick=async()=>{const er=$('derr');er.textContent='';try{const nm=$
 for(const e of $('gemails').value.split(',').filter(x=>x.trim())){const o=await byEmail(e);if(!o)return er.textContent='مش لاقي '+e.trim()+' (لازم يسجل في Bamba الأول)';ms.push(o.uid)}
 const r=await addDoc(collection(db,'chats'),{members:[...new Set(ms)],isGroup:true,name:nm,createdBy:U.uid,lastMsg:'',lastAt:serverTimestamp(),unread:{}});openWhenReady(r.id)}catch(e){er.textContent='خطأ: '+(e.code||'')+' '+e.message}};
 const dlg=$('dlg');
+const resub=()=>{if(!U)return;window.__subChats&&window.__subChats();if(cur)subMsgs(cur.id)};document.addEventListener('visibilitychange',()=>{if(!document.hidden)resub()});addEventListener('online',resub);
 document.addEventListener('pointerdown',e=>{const b=e.target.closest('button');if(!b)return;const r=b.getBoundingClientRect(),d=Math.max(r.width,r.height),x=document.createElement('span');x.className='ripple';x.style.cssText=`width:${d}px;height:${d}px;left:${e.clientX-r.left-d/2}px;top:${e.clientY-r.top-d/2}px`;b.appendChild(x);setTimeout(()=>x.remove(),600)});
 // swipe to reply
 (()=>{let sx=0,el=null,m=null;const M=document.getElementById('msgs');
