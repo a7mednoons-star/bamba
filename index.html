@@ -1,0 +1,118 @@
+<!doctype html>
+<html lang="ar" dir="rtl"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Bamba</title><link rel="manifest" href="manifest.json"><meta name="theme-color" content="#202c33">
+<style>
+*{box-sizing:border-box}body{margin:0;font-family:system-ui,Arial;background:#0b141a;color:#e9edef;height:100vh;height:100dvh}
+body.light{background:#f0f2f5;color:#111}body.light .side,body.light .bar,body.light .compose{background:#fff}body.light .msg{background:#fff;color:#111}body.light .msg.me{background:#d9fdd3}
+button,input{font:inherit}button{cursor:pointer;border:0;border-radius:8px;background:#00a884;color:#fff;padding:8px 12px}
+input{background:#2a3942;color:inherit;border:0;border-radius:8px;padding:10px;width:100%}body.light input{background:#eee}
+#login{display:flex;flex-direction:column;align-items:center;justify-content:center;height:100%;gap:16px}
+#login h1{font-size:48px;margin:0;color:#00a884}#app{display:none;height:100%}
+.side{width:340px;background:#111b21;height:100%;display:flex;flex-direction:column;border-inline-end:1px solid #222}
+.bar{background:#202c33;padding:10px;display:flex;gap:8px;align-items:center}.bar b{flex:1}
+.list{overflow:auto;flex:1}.item{padding:12px;display:flex;gap:10px;align-items:center;border-bottom:1px solid #1d272d;cursor:pointer}.item:hover{background:#202c33}
+.av{width:42px;height:42px;border-radius:50%;background:#00a884;display:flex;align-items:center;justify-content:center;font-weight:bold;flex:none;object-fit:cover}
+.item .t{flex:1;min-width:0}.item small{display:block;color:#8696a0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.badge{background:#00a884;border-radius:10px;padding:1px 7px;font-size:12px}
+.main{flex:1;display:flex;flex-direction:column;height:100%;min-width:0}.msgs{flex:1;overflow:auto;padding:12px;display:flex;flex-direction:column;gap:6px;background:#0b141a}body.light .msgs{background:#efeae2}
+.msg{max-width:75%;background:#202c33;border-radius:10px;padding:6px 10px;align-self:flex-start;word-wrap:break-word;position:relative}.msg.me{background:#005c4b;align-self:flex-end}
+.msg img{max-width:240px;border-radius:8px;display:block}.msg .meta{font-size:11px;color:#8696a0;text-align:end}.msg .nm{font-size:12px;color:#53bdeb}
+.reply{border-inline-start:3px solid #00a884;background:#0003;padding:3px 6px;font-size:12px;border-radius:4px;margin-bottom:3px}.del{opacity:.6;font-style:italic}
+.acts{display:none;position:absolute;top:-14px;inset-inline-end:4px;background:#233138;border-radius:8px;padding:2px 4px;gap:4px;font-size:14px}.msg:hover .acts{display:flex}.acts span{cursor:pointer}
+.compose{background:#202c33;padding:8px;display:flex;gap:6px;align-items:center}.compose button{padding:8px 10px}
+#rbar{display:none;background:#1a252b;padding:6px 10px;font-size:13px;justify-content:space-between}
+#empty{flex:1;display:flex;align-items:center;justify-content:center;color:#8696a0}
+.back{display:none}@media(max-width:700px){.side{width:100%}.main{display:none;width:100%}body.chat .side{display:none}body.chat .main{display:flex}.back{display:inline-block}}
+dialog{background:#202c33;color:inherit;border:0;border-radius:12px;min-width:280px}dialog input{margin:6px 0}
+</style></head><body>
+<div id="login"><h1>Bamba</h1><button id="gbtn" style="font-size:18px;padding:12px 24px">تسجيل الدخول بجيميل</button><small id="lerr" style="color:#f66"></small></div>
+<div id="app">
+<div class="side"><div class="bar"><img id="me" class="av" style="width:34px;height:34px"><b id="myname"></b>
+<button id="theme" title="وضع">🌓</button><button id="newc" title="شات جديد">➕</button><button id="out">⎋</button></div>
+<div style="padding:8px"><input id="q" placeholder="بحث في الشاتات"></div>
+<div style="padding:0 8px 8px;display:flex;gap:6px"><button id="tabAll" style="flex:1">الكل</button><button id="tabArch" style="flex:1;background:#2a3942">الأرشيف</button></div>
+<div class="list" id="list"></div></div>
+<div class="main"><div id="empty">اختار شات</div>
+<div id="chat" style="display:none;flex-direction:column;height:100%">
+<div class="bar"><button class="back" id="back">→</button><div class="av" id="cav"></div><b id="ctitle"></b><button id="pin">📌</button><button id="arch">🗄</button><input id="msearch" placeholder="بحث" style="width:120px"></div>
+<div class="msgs" id="msgs"></div><div id="rbar"><span id="rtxt"></span><span id="rx" style="cursor:pointer">✖</span></div>
+<div class="compose"><button id="img">🖼</button><input type="file" id="file" accept="image/*" hidden><button id="mic">🎤</button><input id="txt" placeholder="اكتب رسالة"><button id="send">إرسال</button></div></div></div></div>
+<dialog id="dlg"><b>شات جديد</b><br><input id="email" placeholder="إيميل الشخص (لازم يكون سجل في Bamba)"><button id="goDm">شات فردي</button><hr>
+<input id="gname" placeholder="اسم الجروب"><input id="gemails" placeholder="إيميلات الأعضاء مفصولة بفاصلة"><button id="goGrp">إنشاء جروب</button> <button onclick="dlg.close()" style="background:#444">إغلاق</button><div id="derr" style="color:#f66"></div></dialog>
+<script type="module">
+import {initializeApp} from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
+import {getAuth,GoogleAuthProvider,signInWithPopup,onAuthStateChanged,signOut} from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
+import {getFirestore,doc,setDoc,getDoc,getDocs,collection,query,where,onSnapshot,addDoc,updateDoc,orderBy,arrayUnion,serverTimestamp} from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
+import {firebaseConfig} from "./config.js";
+const app=initializeApp(firebaseConfig),auth=getAuth(app),db=getFirestore(app);
+const $=id=>document.getElementById(id);let U=null,chats=[],cur=null,unsubM=null,replyTo=null,editing=null,showArch=false,users={},msgsCache=[];
+const prefs=JSON.parse(localStorage.bamba||'{"pins":[],"arch":[],"light":false}');const save=()=>localStorage.bamba=JSON.stringify(prefs);
+document.body.classList.toggle('light',prefs.light);
+$('gbtn').onclick=()=>signInWithPopup(auth,new GoogleAuthProvider()).catch(e=>$('lerr').textContent=e.message);
+$('out').onclick=()=>signOut(auth);
+$('theme').onclick=()=>{prefs.light=!prefs.light;save();document.body.classList.toggle('light',prefs.light)};
+onAuthStateChanged(auth,async u=>{if(!u){$('login').style.display='flex';$('app').style.display='none';return}
+U=u;await setDoc(doc(db,'users',u.uid),{name:u.displayName||u.email,email:u.email.toLowerCase(),photo:u.photoURL||''},{merge:true});
+$('login').style.display='none';$('app').style.display='flex';$('me').src=u.photoURL||'';$('myname').textContent=u.displayName||u.email;
+onSnapshot(query(collection(db,'chats'),where('members','array-contains',u.uid)),async s=>{chats=s.docs.map(d=>({id:d.id,...d.data()}));
+for(const c of chats)for(const m of c.members)if(!users[m]){const d=await getDoc(doc(db,'users',m));users[m]=d.data()||{name:'?'}}renderList()})});
+const title=c=>c.isGroup?c.name:(users[c.members.find(m=>m!==U.uid)]||{}).name||'...';
+const ini=s=>(s||'?').trim()[0]?.toUpperCase();
+function renderList(){const f=$('q').value.toLowerCase();const L=$('list');L.innerHTML='';
+chats.filter(c=>prefs.arch.includes(c.id)===showArch&&title(c).toLowerCase().includes(f))
+.sort((a,b)=>(prefs.pins.includes(b.id)-prefs.pins.includes(a.id))||((b.lastAt?.seconds||0)-(a.lastAt?.seconds||0)))
+.forEach(c=>{const d=document.createElement('div');d.className='item';const un=(c.unread&&c.unread[U.uid])||0;
+d.innerHTML=`<div class="av">${ini(title(c))}</div><div class="t"><b>${prefs.pins.includes(c.id)?'📌 ':''}${esc(title(c))}</b><small>${esc(c.lastMsg||'')}</small></div>${un?`<span class="badge">${un}</span>`:''}`;
+d.onclick=()=>open(c.id);L.appendChild(d)})}
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+$('q').oninput=renderList;$('tabAll').onclick=()=>{showArch=false;renderList()};$('tabArch').onclick=()=>{showArch=true;renderList()};
+function open(id){cur=chats.find(c=>c.id===id);document.body.classList.add('chat');$('empty').style.display='none';$('chat').style.display='flex';
+$('ctitle').textContent=title(cur);$('cav').textContent=ini(title(cur));replyTo=null;editing=null;$('rbar').style.display='none';
+if(unsubM)unsubM();unsubM=onSnapshot(query(collection(db,'chats',id,'messages'),orderBy('ts')),s=>{msgsCache=s.docs.map(d=>({id:d.id,...d.data()}));renderMsgs();markRead()})}
+$('back').onclick=()=>document.body.classList.remove('chat');
+$('pin').onclick=()=>{const i=prefs.pins.indexOf(cur.id);i<0?prefs.pins.push(cur.id):prefs.pins.splice(i,1);save();renderList()};
+$('arch').onclick=()=>{const i=prefs.arch.indexOf(cur.id);i<0?prefs.arch.push(cur.id):prefs.arch.splice(i,1);save();renderList()};
+$('msearch').oninput=renderMsgs;
+function renderMsgs(){const f=$('msearch').value.toLowerCase();const M=$('msgs');M.innerHTML='';
+msgsCache.filter(m=>!f||(m.text||'').toLowerCase().includes(f)).forEach(m=>{const me=m.from===U.uid,d=document.createElement('div');d.className='msg'+(me?' me':'');
+const t=m.ts?new Date(m.ts.seconds*1000).toLocaleTimeString([],{hour:'2-digit',minute:'2-digit'}):'';
+const read=me&&cur.members.filter(x=>x!==U.uid).every(x=>(m.readBy||[]).includes(x));
+let h='';if(cur.isGroup&&!me)h+=`<div class="nm">${esc((users[m.from]||{}).name||'')}</div>`;
+if(m.deleted)h+='<div class="del">🚫 تم حذف الرسالة</div>';else{
+if(m.replyTo)h+=`<div class="reply">${esc(m.replyTo.text||'')}</div>`;
+if(m.image)h+=`<img src="${m.image}">`;if(m.audio)h+=`<audio controls src="${m.audio}"></audio>`;if(m.text)h+=`<div>${esc(m.text)}</div>`}
+h+=`<div class="meta">${m.edited?'معدلة · ':''}${t} ${me?(read?'<span style="color:#53bdeb">✓✓</span>':'✓'):''}</div>`;
+if(!m.deleted)h+=`<div class="acts"><span data-a="r">↩</span>${me&&m.text?'<span data-a="e">✏</span>':''}${me?'<span data-a="d">🗑</span>':''}</div>`;
+d.innerHTML=h;d.querySelectorAll('.acts span').forEach(s=>s.onclick=()=>act(s.dataset.a,m));M.appendChild(d)});M.scrollTop=M.scrollHeight}
+function act(a,m){if(a==='r'){replyTo={id:m.id,text:(m.text||(m.image?'📷':'🎤')).slice(0,60)};$('rtxt').textContent='رد: '+replyTo.text;$('rbar').style.display='flex';$('txt').focus()}
+if(a==='d')updateDoc(doc(db,'chats',cur.id,'messages',m.id),{deleted:true,text:'',image:'',audio:''});
+if(a==='e'){editing=m.id;$('txt').value=m.text;$('rtxt').textContent='تعديل رسالة';$('rbar').style.display='flex';$('txt').focus()}}
+$('rx').onclick=()=>{replyTo=null;editing=null;$('txt').value='';$('rbar').style.display='none'};
+async function markRead(){const un=msgsCache.filter(m=>m.from!==U.uid&&!(m.readBy||[]).includes(U.uid));
+for(const m of un)updateDoc(doc(db,'chats',cur.id,'messages',m.id),{readBy:arrayUnion(U.uid)}).catch(()=>{});
+if(cur.unread&&cur.unread[U.uid])updateDoc(doc(db,'chats',cur.id),{['unread.'+U.uid]:0}).catch(()=>{})}
+async function post(p,preview){if(editing){await updateDoc(doc(db,'chats',cur.id,'messages',editing),{text:p.text,edited:true});editing=null;$('rbar').style.display='none';return}
+const data={from:U.uid,ts:serverTimestamp(),readBy:[U.uid],...p};if(replyTo)data.replyTo=replyTo;replyTo=null;$('rbar').style.display='none';
+await addDoc(collection(db,'chats',cur.id,'messages'),data);const up={lastMsg:preview,lastAt:serverTimestamp()};
+cur.members.forEach(m=>{if(m!==U.uid)up['unread.'+m]=((cur.unread||{})[m]||0)+1});await updateDoc(doc(db,'chats',cur.id),up)}
+$('send').onclick=async()=>{const t=$('txt').value.trim();if(!t)return;$('txt').value='';await post({text:t},t)};
+$('txt').onkeydown=e=>{if(e.key==='Enter')$('send').click()};
+$('img').onclick=()=>$('file').click();
+$('file').onchange=async e=>{const f=e.target.files[0];if(!f)return;const im=await createImageBitmap(f),k=Math.min(1,900/Math.max(im.width,im.height));
+const c=document.createElement('canvas');c.width=im.width*k;c.height=im.height*k;c.getContext('2d').drawImage(im,0,0,c.width,c.height);
+await post({image:c.toDataURL('image/jpeg',.7)},'📷 صورة');e.target.value=''};
+let rec=null,chunks=[],tmr;
+$('mic').onclick=async()=>{if(rec){rec.stop();return}try{const st=await navigator.mediaDevices.getUserMedia({audio:true});rec=new MediaRecorder(st,{audioBitsPerSecond:24000});chunks=[];
+rec.ondataavailable=e=>chunks.push(e.data);$('mic').textContent='⏹';tmr=setTimeout(()=>rec&&rec.stop(),60000);
+rec.onstop=()=>{clearTimeout(tmr);st.getTracks().forEach(t=>t.stop());$('mic').textContent='🎤';const b=new Blob(chunks,{type:rec.mimeType});rec=null;
+const r=new FileReader();r.onload=()=>{if(r.result.length>900000)return alert('التسجيل طويل');post({audio:r.result},'🎤 رسالة صوتية')};r.readAsDataURL(b)}}catch(e){alert('مفيش إذن للمايك')}};
+$('newc').onclick=()=>{$('derr').textContent='';dlg.showModal()};
+async function byEmail(e){const s=await getDocs(query(collection(db,'users'),where('email','==',e.trim().toLowerCase())));return s.docs[0]?{uid:s.docs[0].id}:null}
+$('goDm').onclick=async()=>{const o=await byEmail($('email').value);if(!o)return $('derr').textContent='الشخص ده لسه مسجلش في Bamba';
+const id=[U.uid,o.uid].sort().join('_');if(!(await getDoc(doc(db,'chats',id))).exists())await setDoc(doc(db,'chats',id),{members:[U.uid,o.uid].sort(),isGroup:false,lastMsg:'',lastAt:serverTimestamp(),unread:{}});
+dlg.close();setTimeout(()=>open(id),600)};
+$('goGrp').onclick=async()=>{const ms=[U.uid];for(const e of $('gemails').value.split(',').filter(x=>x.trim())){const o=await byEmail(e);if(!o)return $('derr').textContent='مش لاقي: '+e;ms.push(o.uid)}
+if(!$('gname').value.trim())return $('derr').textContent='اكتب اسم الجروب';
+const r=await addDoc(collection(db,'chats'),{members:[...new Set(ms)],isGroup:true,name:$('gname').value.trim(),createdBy:U.uid,lastMsg:'',lastAt:serverTimestamp(),unread:{}});dlg.close();setTimeout(()=>open(r.id),600)};
+const dlg=$('dlg');
+</script></body></html>
