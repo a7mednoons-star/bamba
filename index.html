@@ -213,6 +213,18 @@ dialog#cf,dialog#ig,dialog#fw{text-align:center}.cfi{width:68px;height:68px;bord
 .msg a.mn{color:var(--acc);font-weight:600;text-decoration:none;cursor:pointer}.msg.me a.mn{color:#fff;text-decoration:underline}
 .msg a.gl{display:inline-flex;align-items:center;gap:6px;background:#ffffff1c;border:1px solid var(--line);border-radius:12px;padding:6px 10px;margin:2px 0;text-decoration:none;cursor:pointer;font-weight:600}.msg a.gl .i{width:16px;height:16px}
 .msg{touch-action:pan-y}.swi{position:absolute;top:50%;width:30px;height:30px;margin-top:-15px;border-radius:50%;background:var(--card);color:var(--acc);display:flex;align-items:center;justify-content:center;pointer-events:none;box-shadow:0 2px 8px #0004}.swi .i{width:16px;height:16px}
+#ovm .ovb{padding:0;position:relative;display:flex;flex-direction:column;flex:1;min-height:0}#mapw{flex:1;min-height:0;background:var(--card)}
+#mshare{position:absolute;z-index:500;bottom:12px;inset-inline:12px;background:var(--card);border:1px solid var(--line);border-radius:20px;padding:12px 14px;box-shadow:0 10px 30px #0006;display:flex;flex-direction:column;gap:8px}
+#mshare .srow{display:flex;align-items:center;gap:10px;cursor:pointer}#mshare .srow span{flex:1}#mshare small{color:var(--mut);line-height:1.5}
+#mshare .btn{padding:9px 12px}.mrow{display:flex;gap:8px}.mrow .btn{flex:1}
+#mcard{position:absolute;z-index:600;inset-inline:12px;bottom:12px;background:var(--card);border:1px solid var(--line);border-radius:22px;padding:14px;box-shadow:0 12px 34px #0007;transform:translateY(130%);transition:transform .4s var(--spring);display:flex;flex-direction:column;gap:8px}#mcard.on{transform:none}
+#mcard .mh{display:flex;align-items:center;gap:12px}#mcard .av{width:56px;height:56px;font-size:22px;border-radius:20px;object-fit:cover}#mcard .mh b{display:block;font-size:17px}#mcard .mh small{color:var(--mut);direction:ltr;display:block;text-align:start}
+#mcard .mb{color:var(--txt);white-space:pre-wrap;word-break:break-word;font-size:14px}#mcard .ms{font-size:12px;color:var(--mut);display:flex;align-items:center;gap:6px}.ms i{width:9px;height:9px;border-radius:50%;background:#9aa;display:inline-block}.ms i.live{background:#2ecc71;box-shadow:0 0 0 4px #2ecc7133}
+.mk{position:relative;width:52px;height:52px}.mk .pin{width:46px;height:46px;border-radius:18px;overflow:hidden;border:3px solid #fff;box-shadow:0 4px 12px #0007;background:var(--card);display:flex;align-items:center;justify-content:center;color:#fff;font-weight:700;font-size:18px;transition:transform .3s var(--spring)}.mk .pin img{width:100%;height:100%;object-fit:cover}
+.mk.old .pin{filter:grayscale(.85);opacity:.8}.mk.me .pin{border-color:var(--me2)}.mk .dot{position:absolute;right:0;bottom:2px;width:13px;height:13px;border-radius:50%;background:#2ecc71;border:2px solid #fff}.mk.old .dot{background:#9aa}.mk:hover .pin{transform:scale(1.1)}
+.leaflet-container{font-family:inherit;direction:ltr}.mkd{background:none;border:0}
+#mctr{position:absolute;z-index:550;top:12px;inset-inline-start:12px;width:44px;height:44px;border-radius:16px;background:var(--card);border:1px solid var(--line);color:var(--txt);display:flex;align-items:center;justify-content:center;box-shadow:0 4px 14px #0005}
+#mshare.hid{display:none}
 </style></head>
 <body>
 <svg width="0" height="0" style="position:absolute"><defs>
@@ -261,7 +273,7 @@ dialog#cf,dialog#ig,dialog#fw{text-align:center}.cfi{width:68px;height:68px;bord
 <symbol id="i-star" viewBox="0 0 24 24"><path d="M12 3l2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1L3.2 9.5l6.1-.9z"/></symbol>
 <symbol id="i-bookmark" viewBox="0 0 24 24"><path d="M6 3h12v18l-6-4-6 4z"/></symbol>
 <symbol id="i-undo" viewBox="0 0 24 24"><path d="M3 7v6h6M3.5 13a9 9 0 1 0 2.6-6.4L3 10"/></symbol>
-<symbol id="i-fwd" viewBox="0 0 24 24"><path d="M15 4l6 6-6 6M21 10H9a6 6 0 0 0-6 6v3"/></symbol>
+<symbol id="i-map" viewBox="0 0 24 24"><path d="M9 4L3 6v14l6-2 6 2 6-2V4l-6 2-6-2zM9 4v14M15 6v14"/></symbol><symbol id="i-locate" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3"/><circle cx="12" cy="12" r="8"/></symbol><symbol id="i-fwd" viewBox="0 0 24 24"><path d="M15 4l6 6-6 6M21 10H9a6 6 0 0 0-6 6v3"/></symbol>
 <symbol id="i-flag" viewBox="0 0 24 24"><path d="M4 22V4M4 4h13l-2 4 2 4H4"/></symbol>
 <symbol id="i-copy" viewBox="0 0 24 24"><rect x="9" y="9" width="12" height="12" rx="2"/><path d="M5 15H4a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1h10a1 1 0 0 1 1 1v1"/></symbol>
 <symbol id="i-more" viewBox="0 0 24 24"><circle cx="12" cy="5" r="1.4"/><circle cx="12" cy="12" r="1.4"/><circle cx="12" cy="19" r="1.4"/></symbol>
@@ -272,7 +284,7 @@ dialog#cf,dialog#ig,dialog#fw{text-align:center}.cfi{width:68px;height:68px;bord
 <button id="gbtn" data-ic="g">تسجيل الدخول بجوجل</button><small id="lerr"></small></div>
 <div id="app">
 <div class="side"><div class="bar"><img id="me" class="av sm" alt=""><span class="brand" id="brand">Bamba</span>
-<button class="ib" id="adbtn" data-ic="shield" title="لوحة المطوّر"><span id="adcnt"></span></button><button class="ib" id="theme" title="الوضع"></button><button class="ib" id="menub" data-ic="more" title="القائمة"></button><button id="out" style="display:none"></button></div>
+<button class="ib" id="adbtn" data-ic="shield" title="لوحة المطوّر"><span id="adcnt"></span></button><button class="ib" id="mapb" data-ic="map" title="خريطة بامبا"></button><button class="ib" id="theme" title="الوضع"></button><button class="ib" id="menub" data-ic="more" title="القائمة"></button><button id="out" style="display:none"></button></div>
 <div class="sbox"><span data-ic="search"></span><input id="q" placeholder="ابحث في الشاتات"></div>
 <div class="stories" id="stories"></div>
 <div class="list" id="list"></div>
@@ -292,6 +304,9 @@ dialog#cf,dialog#ig,dialog#fw{text-align:center}.cfi{width:68px;height:68px;bord
 <label class="chk"><input type="checkbox" id="pfhide"> إخفاء حالة الاتصال وآخر ظهور (وهتبطل تشوف بتاعة غيرك)</label><div class="lbl" id="pftl" data-ic="shield">الموثوقين عندك (يشوفوا قصصك)</div><div class="trl" id="pftr"></div>
 <button class="btn g" id="pffb" data-ic="shield">رسالة للمطوّر</button><button class="btn" id="pfsave" data-ic="check">حفظ</button><button class="btn g" id="pfcancel" data-ic="x">إغلاق</button><div id="pferr"></div></dialog>
 <div class="ovl" id="ovs"><div class="bar"><button class="ib" id="ovsx" data-ic="back"></button><b>الإعدادات</b></div><div class="ovb" id="ovsbody"></div></div>
+<div class="ovl" id="ovm"><div class="bar"><button class="ib" id="ovmx" data-ic="back"></button><b>خريطة بامبا</b></div><div class="ovb"><div id="mapw"></div><button id="mctr" data-ic="locate" style="display:none"></button>
+<div id="mshare"><div class="srow" id="mson"><span>شارك موقعي على الخريطة</span><i class="sw" id="msw"></i></div><div class="srow" id="msap"><span>موقع تقريبي (حوالي 1 كم)</span><i class="sw" id="mswa"></i></div><small id="mshint">الموقع مقفول. محدش بيشوفك لحد ما تفتّح المشاركة.</small><div class="mrow"><button class="btn g" id="msstop" data-ic="x">إيقاف المشاركة</button></div></div>
+<div id="mcard"></div></div></div>
 <div class="ovl" id="ovt"><div class="bar"><button class="ib" id="ovtx" data-ic="back"></button><b>الرسائل المميزة</b></div><div class="ovb" id="ovtbody"></div></div>
 <input type="file" id="wfile" accept="image/*" hidden>
 <dialog id="cf"><div class="cfi" id="cfi"></div><h3 id="cft"></h3><p id="cfp"></p><div class="row"><button class="btn g" id="cfno"></button><button class="btn" id="cfok"></button></div></dialog>
@@ -336,7 +351,7 @@ const prov=new GoogleAuthProvider();prov.setCustomParameters({prompt:'select_acc
 setPersistence(auth,browserLocalPersistence).catch(()=>{});
 if(navigator.storage&&navigator.storage.persist)navigator.storage.persist();
 $('gbtn').onclick=()=>{$('lerr').textContent='';signInWithPopup(auth,prov).catch(e=>{if(e.code==='auth/popup-blocked')$('lerr').textContent='المتصفح منع النافذة. اسمح بالنوافذ المنبثقة لهذا الموقع وجرب تاني.';else if(e.code!=='auth/popup-closed-by-user'&&e.code!=='auth/cancelled-popup-request')$('lerr').textContent=e.code+': '+e.message})};
-$('out').onclick=async()=>{if(await askDlg('هتحتاج تسجل دخول تاني بجوجل علشان ترجع.',{title:'تسجيل خروج',ok:'خروج',icon:'logout',danger:1}))signOut(auth)};
+$('out').onclick=async()=>{if(await askDlg('هتحتاج تسجل دخول تاني بجوجل علشان ترجع.',{title:'تسجيل خروج',ok:'خروج',icon:'logout',danger:1})){await stopShare(true);signOut(auth)}};
 if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js').catch(()=>{});
 const COL=['#ff5d8f','#e5533d','#7e57c2','#2196f3','#f39c12','#d81b60','#009688','#8d6e63'];
 const colr=k=>COL[[...String(k)].reduce((a,c)=>a+c.charCodeAt(0),0)%COL.length];
@@ -348,7 +363,7 @@ U=u;$('login').style.display='none';$('app').style.display='flex';
 try{const pd=await getDoc(doc(db,'profiles',u.uid));myProf=pd.exists()?pd.data():null}catch(e){alert('لازم تنشر قواعد Firestore الجديدة الأول ('+(e.code||e.message)+')');return}
 deleteDoc(doc(db,'users',u.uid)).catch(()=>{});
 try{const nd=await getDoc(doc(db,'notices',u.uid));noticeInfo=nd.exists()?nd.data():null}catch(e){}
-if(myProf)users[u.uid]=myProf;
+if(myProf)users[u.uid]=myProf;if(prefs.locOn)setTimeout(()=>{startShare();toast('موقعك لسه مشارك على خريطة بامبا')},800);
 if(!myProf||!myProf.username)await openProfile(true);
 setMyAv();subStories();cleanStories();startMod();
 window.__subChats=subChats;subChats();async function subChats(){if(unsubC)unsubC();unsubC=onSnapshot(query(collection(db,'chats'),where('members','array-contains',u.uid)),async s=>{chats=s.docs.map(d=>({id:d.id,...d.data()}));if(cur){const f=chats.find(c=>c.id===cur.id);if(f)cur=f;else leaveView();if($('gi').open)paintGroup()}
@@ -797,7 +812,7 @@ const d={from:U.uid,ts:serverTimestamp(),readBy:[U.uid],fwd:{uid:su,name:nm}};['
 await addDoc(collection(db,'chats',id,'messages'),d);await updateDoc(doc(db,'chats',id),{lastMsg:snipOf(m)||'رسالة',lastAt:serverTimestamp()});toast('اتحفظت في الرسائل المحفوظة')}catch(e){toast('معرفتش أحفظ الرسالة')}}
 async function openSaved(){try{const id=await ensureSaved();closeOv();openWhenReady(id)}catch(e){toast('معرفتش أفتح الرسائل المحفوظة')}}
 // overlays
-function closeOv(){$('ovs').classList.remove('on');$('ovt').classList.remove('on')}
+function closeOv(){closeMap();$('ovs').classList.remove('on');$('ovt').classList.remove('on')}
 $('ovsx').onclick=()=>{$('ovs').classList.remove('on');draftWall=null};$('ovtx').onclick=()=>$('ovt').classList.remove('on');
 // starred screen
 function openStarred(){const B=$('ovtbody');$('ovt').classList.add('on');
@@ -872,13 +887,52 @@ if(Math.abs(dx)>=64){const m=msgsCache.find(x=>x.id===el.dataset.id);if(m&&!m.de
 M.addEventListener('touchend',end);M.addEventListener('touchcancel',()=>{if(st&&st.lock===1){st.el.style.transform='';if(st.ic)st.ic.remove()}st=null})}
 // stories expire after 24h: refresh the strip every minute
 setInterval(()=>{if(!U)return;renderStories();if($('sv').classList.contains('on')&&svItems[svIdx]&&!liveOk(svItems[svIdx]))nextStory()},60000);
+
+// ---- Bamba Map (Leaflet + OpenStreetMap). Collection locs/{uid}: one doc per sharing user, written only by its owner.
+let LMap=null,LMarkers={},locData={},unsubLoc=null,mapTick=null,geoWatch=null,lastW={t:0,lat:0,lon:0},locFirst=false,myPos=null;
+const LIVE_MS=180000;
+const loadLeaflet=()=>window.L?Promise.resolve():new Promise((ok,no)=>{const l=document.createElement('link');l.rel='stylesheet';l.href='https://unpkg.com/leaflet@1.9.4/dist/leaflet.css';document.head.appendChild(l);const sc=document.createElement('script');sc.src='https://unpkg.com/leaflet@1.9.4/dist/leaflet.js';sc.onload=ok;sc.onerror=()=>no(new Error('leaflet'));document.head.appendChild(sc)});
+const ago=ms=>{const m=Math.max(0,Math.round((Date.now()-ms)/60000));if(m<1)return 'دلوقتي';if(m<60)return 'من '+m+' دقيقة';const h=Math.round(m/60);if(h<24)return 'من '+h+' ساعة';return 'من '+Math.round(h/24)+' يوم'};
+const lms=d=>d&&d.ts?tms(d.ts):0;
+const snap=(v,ap)=>ap?Math.round(v*100)/100:Math.round(v*100000)/100000;
+function syncMapUi(){const on=!!prefs.locOn;$('msw').classList.toggle('on',on);$('mswa').classList.toggle('on',!!prefs.locAp);$('msstop').style.display=on?'':'none';$('mctr').style.display=on&&myPos?'':'none';
+$('mshint').textContent=on?(prefs.locAp?'بيظهر مكان تقريبي بس. هيفضل ظاهر لآخر مكان لحد ما توقف المشاركة.':'بيظهر مكانك الحقيقي لمستخدمي بامبا. هيفضل ظاهر لآخر مكان لحد ما توقف المشاركة.'):'الموقع مقفول. محدش بيشوفك لحد ما تفتّح المشاركة.'}
+async function pushLoc(lat,lon,acc,force){const now=Date.now();const moved=Math.hypot((lat-lastW.lat)*111000,(lon-lastW.lon)*111000*Math.cos(lat*Math.PI/180));
+if(!force&&now-lastW.t<20000)return;if(!force&&moved<30&&now-lastW.t<120000)return;
+const ap=!!prefs.locAp;const la=snap(lat,ap),lo=snap(lon,ap);if(!force&&ap&&la===lastW.sl&&lo===lastW.so&&now-lastW.t<120000)return;
+lastW={t:now,lat,lon,sl:la,so:lo};try{await setDoc(doc(db,'locs',U.uid),{lat:la,lon:lo,acc:ap?1000:Math.round(acc||0),approx:ap,ts:serverTimestamp()})}catch(e){console.error(e)}}
+function startShare(){if(!navigator.geolocation){toast('المتصفح مش بيدعم الموقع');prefs.locOn=false;save();syncMapUi();return}
+if(geoWatch!==null)return;geoWatch=navigator.geolocation.watchPosition(p=>{myPos={lat:p.coords.latitude,lon:p.coords.longitude};syncMapUi();pushLoc(p.coords.latitude,p.coords.longitude,p.coords.accuracy,!locFirst);locFirst=true;if(LMap&&LMap._first){LMap._first=0;LMap.setView([myPos.lat,myPos.lon],14)}drawMarkers()},e=>{toast(e.code===1?'لازم تسمح بالموقع من إعدادات المتصفح':'معرفتش أحدد موقعك');if(e.code===1)stopShare(true)},{enableHighAccuracy:true,maximumAge:15000,timeout:30000})}
+async function stopShare(keepMsg){if(geoWatch!==null){navigator.geolocation.clearWatch(geoWatch);geoWatch=null}locFirst=false;myPos=null;prefs.locOn=false;save();syncMapUi();try{await deleteDoc(doc(db,'locs',U.uid))}catch(e){}delete locData[U.uid];drawMarkers();if(!keepMsg)toast('وقفت مشاركة موقعك')}
+function markerHtml(uid,d,me){const p=users[uid]||{};const live=Date.now()-lms(d)<LIVE_MS;const inner=p.photo?`<img src="${esc(p.photo)}" alt="">`:`<span style="background:${colr(uid)};width:100%;height:100%;display:flex;align-items:center;justify-content:center">${esc(ini(p.name))}</span>`;return `<div class="mk ${live?'':'old'} ${me?'me':''}"><div class="pin">${inner}</div><i class="dot"></i></div>`}
+function drawMarkers(){if(!LMap)return;const seen=new Set();for(const [uid,d] of Object.entries(locData)){if(uid!==U.uid&&blocked.has(uid))continue;if(typeof d.lat!=='number'||typeof d.lon!=='number')continue;seen.add(uid);if(!users[uid])ensureProfile(uid).then(()=>drawMarkers());
+const html=markerHtml(uid,d,uid===U.uid);let m=LMarkers[uid];if(!m){m=LMarkers[uid]=L.marker([d.lat,d.lon],{icon:L.divIcon({className:'mkd',html,iconSize:[52,52],iconAnchor:[26,26]})}).addTo(LMap);m.on('click',()=>showMCard(uid))}
+else{m.setLatLng([d.lat,d.lon]);if(m._h!==html)m.setIcon(L.divIcon({className:'mkd',html,iconSize:[52,52],iconAnchor:[26,26]}))}m._h=html}
+for(const uid of Object.keys(LMarkers))if(!seen.has(uid)){LMap.removeLayer(LMarkers[uid]);delete LMarkers[uid]}}
+function showMCard(uid){const d=locData[uid],p=users[uid]||{},c=$('mcard');if(!d)return;const live=Date.now()-lms(d)<LIVE_MS,me=uid===U.uid;
+c.innerHTML=`<div class="mh">${avatar(uid)}<div style="flex:1;min-width:0"><b>${esc(p.name||'مستخدم')}${badge(uid)}</b><small>${p.username?'@'+esc(p.username):''}</small></div><button class="ib" id="mcx">${ic('x')}</button></div>${p.bio?`<div class="mb">${esc(p.bio)}</div>`:''}<div class="ms"><i class="${live?'live':''}"></i>${live?'متصل دلوقتي':'آخر تحديث '+ago(lms(d))}${d.approx?' · مكان تقريبي':''}</div>${me?'':`<button class="btn" id="mcm">${ic('chat')}رسالة</button>`}`;
+c.classList.add('on');$('mcx').onclick=()=>c.classList.remove('on');if(!me)$('mcm').onclick=()=>{closeMap();$('ovm').classList.remove('on');openDM(uid)}}
+async function openDM(uid){try{const id=[U.uid,uid].sort().join('_');await setDoc(doc(db,'chats',id),{members:[U.uid,uid].sort(),isGroup:false},{merge:true});openWhenReady(id)}catch(e){toast('معرفتش أفتح الشات')}}
+async function openMap(){$('ovm').classList.add('on');$('mcard').classList.remove('on');syncMapUi();
+try{await loadLeaflet()}catch(e){toast('معرفتش أحمّل الخريطة. تأكد من النت.');return}
+if(!LMap){LMap=L.map('mapw',{zoomControl:true,attributionControl:true}).setView([30.04,31.23],5);L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png',{maxZoom:19,attribution:'&copy; OpenStreetMap'}).addTo(LMap);LMap.on('click',()=>$('mcard').classList.remove('on'));LMap._first=1}
+setTimeout(()=>LMap.invalidateSize(),420);
+if(!unsubLoc)unsubLoc=onSnapshot(query(collection(db,'locs'),limit(300)),sn=>{locData={};sn.docs.forEach(x=>{locData[x.id]=x.data()});drawMarkers();if(LMap._first&&!myPos){const pts=Object.values(locData).filter(d=>typeof d.lat==='number').map(d=>[d.lat,d.lon]);if(pts.length){LMap._first=0;LMap.fitBounds(pts,{padding:[60,60],maxZoom:14})}}},e=>{console.error(e);toast('معرفتش أجيب المواقع')});
+if(!mapTick)mapTick=setInterval(()=>{if($('ovm').classList.contains('on'))drawMarkers()},30000);
+if(myPos&&LMap._first){LMap._first=0;LMap.setView([myPos.lat,myPos.lon],14)}}
+function closeMap(){$('ovm').classList.remove('on');$('mcard').classList.remove('on');if(unsubLoc){unsubLoc();unsubLoc=null;locData={}}}
+$('ovmx').onclick=closeMap;$('mapb').onclick=openMap;
+$('mctr').onclick=()=>{if(LMap&&myPos)LMap.setView([myPos.lat,myPos.lon],Math.max(LMap.getZoom(),14))};
+$('mson').onclick=async()=>{if(prefs.locOn){await stopShare()}else{prefs.locOn=true;save();syncMapUi();startShare()}};
+$('msap').onclick=()=>{prefs.locAp=!prefs.locAp;save();syncMapUi();lastW.t=0;if(prefs.locOn&&myPos)pushLoc(myPos.lat,myPos.lon,0,true)};
+$('msstop').onclick=()=>stopShare();
 // ---- drawer
 function closeDrawer(){$('drawer').classList.remove('on')}
 function openDrawer(){const p=myProf||{},P=$('dpn');P.innerHTML=`<div class="dh">${avatar(U.uid)}<b>${esc(p.name||'')}${badge(U.uid)}</b><small>${p.username?'@'+esc(p.username):''}</small></div><div style="height:8px"></div>`;
 let n=0;const it=(icn,txt,fn,cls)=>{if(txt===null){P.appendChild(document.createElement('hr'));return}const b=document.createElement('button');b.className='di '+(cls||'');b.style.setProperty('--n',n++);b.innerHTML=ic(icn)+'<span>'+txt+'</span>';b.onclick=()=>{closeDrawer();setTimeout(fn,180)};P.appendChild(b)};
 it('users','مجموعة جديدة',()=>{$('derr').textContent='';dlg.showModal();setTimeout(()=>$('gname').focus(),100)});
 it('checks','تحديد الكل كمقروء',markAllRead);
-it('bookmark','الرسائل المحفوظة',openSaved);it('star','الرسائل المميزة',openStarred);it('gear','الإعدادات',openSettings);
+it('map','خريطة بامبا',openMap);it('bookmark','الرسائل المحفوظة',openSaved);it('star','الرسائل المميزة',openStarred);it('gear','الإعدادات',openSettings);
 it(null,null);it('logout','تسجيل خروج',()=>$('out').click(),'dng');
 $('drawer').classList.add('on')}
 $('menub').onclick=openDrawer;$('dbk').onclick=closeDrawer;
