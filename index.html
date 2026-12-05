@@ -268,6 +268,11 @@ dialog#dl{text-align:center}.dopts{display:flex;flex-direction:column;gap:10px;m
 #cr{text-align:center}.crv{width:min(280px,72vw);aspect-ratio:1;margin:8px auto 14px;border-radius:50%;overflow:hidden;position:relative;background:#000;touch-action:none;cursor:grab;box-shadow:0 0 0 4px var(--acc2),0 14px 38px #0008}.crv img{position:absolute;max-width:none!important;max-height:none!important;user-select:none;-webkit-user-drag:none;pointer-events:none;border-radius:0!important;margin:0;display:block}
 .crz{display:flex;align-items:center;gap:10px;margin:6px 0 4px;direction:ltr}.crz input{flex:1;accent-color:var(--acc)}.crb{width:38px;height:38px;border-radius:50%;border:0;background:var(--card);color:var(--tx);font-size:22px;line-height:1;cursor:pointer;flex:none}.crh{display:block;color:var(--mut);margin-bottom:10px}
 .gcnt{display:flex;width:fit-content;align-items:center;gap:5px;margin:8px auto 0;padding:3px 10px;border-radius:12px;background:var(--card);color:var(--tx);font-size:12.5px;font-weight:600}.gcnt .i{width:13px;height:13px}.gc .gct small.gcn{display:flex;align-items:center;gap:4px}.gc .gcn .i{width:12px;height:12px}
+.uah{min-height:0;font-size:12.5px;margin:2px 4px 4px;display:flex;align-items:center;gap:5px;color:var(--mut)}.uah:empty{display:none}.uah .i{width:14px;height:14px}.uah.ok{color:#3ddc97}.uah.no{color:#ff6b7a}.uah.wait{opacity:.7}
+.bmk{display:inline-flex;align-items:center;justify-content:center;width:16px;height:16px;border-radius:5px;background:linear-gradient(135deg,var(--me1),var(--acc));vertical-align:-3px;margin-inline-start:4px;box-shadow:0 1px 6px #ff5c8a66;transform:rotate(45deg)}.bmk svg{width:11px;height:11px;transform:rotate(-45deg)}
+.av.bav{background:linear-gradient(135deg,#1b1740,#2c2169);display:flex;align-items:center;justify-content:center}.av.bav .bmk{width:26px;height:26px;border-radius:9px;margin:0}.av.bav .bmk svg{width:17px;height:17px}.item.bamba{background:linear-gradient(90deg,#6f4dff14,transparent)}
+.bnm{align-self:flex-start;max-width:86%;background:var(--card);border:1px solid var(--line);border-radius:18px;padding:10px 14px;margin:6px 12px;text-align:start}.bnm b{display:block;margin-bottom:4px}.bnm .bt{line-height:1.7;white-space:pre-wrap}.bnm .tm{display:block;font-size:11px;opacity:.6;margin-top:6px}
+#ovb .ro{padding:12px;text-align:center;color:var(--mut);font-size:13px;display:flex;gap:6px;justify-content:center;align-items:center;border-top:1px solid var(--line)}
 </style></head>
 <body>
 <svg width="0" height="0" style="position:absolute"><defs>
@@ -375,6 +380,7 @@ dialog#dl{text-align:center}.dopts{display:flex;flex-direction:column;gap:10px;m
 <div class="pcard" id="gilbox"><div class="pl" data-ic="chat">رابط الدعوة</div><div class="gil"><input id="gilink" readonly><button id="gicopy" data-ic="copy"></button><button id="girg" data-ic="chat" title="رابط جديد"></button></div></div>
 <div class="pcard"><div class="pl" data-ic="users">الأعضاء</div><div class="trl" id="gimem"></div></div>
 <div class="gacts"><div class="lbl" id="gihint" data-ic="lock" style="margin:4px 0 10px">المالك مينفعش يغادر إلا بعد نقل الملكية أو حذف الجروب</div><div class="pcard" style="margin:0 0 14px"><button class="prow dng" id="gilv"><span class="pi"></span><span class="pt"><b>مغادرة الجروب</b></span></button><button class="prow dng" id="gidel"><span class="pi"></span><span class="pt"><b>حذف الجروب</b></span></button><button class="prow" id="girp"><span class="pi"></span><span class="pt"><b>إبلاغ عن الجروب</b></span></button></div></div><div id="gierr"></div></div></div>
+<div class="ovl" id="ovb"><div class="bar"><button class="ib" id="ovbx" data-ic="back"></button><span class="av bav" style="width:38px;height:38px"><span class="bmk"><svg viewBox="0 0 24 24"><path d="M12 3l2.2 6.1L21 12l-6.8 2.9L12 21l-2.2-6.1L3 12l6.8-2.9z" fill="#fff"/></svg></span></span><b>Bamba <span class="bmk"><svg viewBox="0 0 24 24"><path d="M12 3l2.2 6.1L21 12l-6.8 2.9L12 21l-2.2-6.1L3 12l6.8-2.9z" fill="#fff"/></svg></span></b></div><div class="ovb" id="ovbbody" style="display:flex;flex-direction:column;padding:8px 0"></div><div class="ro" data-ic="lock">رسائل النظام من Bamba، للقراءة فقط</div></div>
 <div class="ovl" id="ovu"><div class="bar"><button class="ib" id="ovux" data-ic="back"></button><b>معلومات الشخص</b></div><div class="ovb" id="ovubody"></div></div>
 <dialog id="dl"><div class="cfi" id="dli"></div><h3 id="dlt">حذف الرسالة</h3><div class="dlq" id="dlq"></div><div class="dopts"><button class="dopt" id="dlme"><span class="doi"></span><span><b>حذف عندي</b><small>الرسالة بتتشال من عندك بس</small></span></button><button class="dopt dng" id="dlall"><span class="doi"></span><span><b>حذف عند الجميع</b><small>بتتشال من الشات عند كل الأطراف</small></span></button></div><button class="btn g" id="dlno"></button></dialog>
 <dialog id="cr"><h3 data-ic="camera">معاينة الصورة</h3><div class="crv" id="crv"><img id="crimg" alt=""></div><div class="crz"><button class="crb" id="crm" type="button">−</button><input type="range" id="crs" min="1" max="4" step="0.01" value="1"><button class="crb" id="crp" type="button">+</button></div><small class="crh">اسحب الصورة عشان تحركها، وكبّر أو صغّر براحتك</small><button class="btn" id="crok" data-ic="check">تم</button><button class="btn g" id="crno" data-ic="x">إلغاء</button></dialog>
@@ -575,7 +581,7 @@ $('mic').addEventListener('contextmenu',e=>e.preventDefault());
 $('rdel').onclick=()=>recFinish(false);$('rsend').onclick=()=>recFinish(true);
 $('newc').onclick=()=>{$('derr').textContent='';dlg.showModal()};
 const rand=n=>{const a=new Uint8Array(n);crypto.getRandomValues(a);return [...a].map(x=>'abcdefghijklmnopqrstuvwxyz0123456789'[x%36]).join('')};
-async function byUser(n){n=String(n).trim().replace(/^@/,'').toLowerCase();if(!/^[a-z0-9_.]{3,20}$/.test(n))return null;const d=await getDoc(doc(db,'usernames',n));return d.exists()?{uid:d.data().uid}:null}
+async function byUser(n){n=String(n).trim().replace(/^@/,'').toLowerCase();if(!/^[a-z0-9_.]{3,20}$/.test(n))return null;const d=await getDoc(doc(db,'usernames',n));return d.exists()&&d.data().type!=='group'?{uid:d.data().uid}:null}
 const openWhenReady=id=>{let n=0;const t=setInterval(()=>{if(chats.find(c=>c.id===id)){clearInterval(t);dlg.close();open(id)}else if(++n>40){clearInterval(t);$('derr').textContent='اتعمل الشات بس لسه ماظهرش، حدّث الصفحة'}},250)};
 $('goDm').onclick=async()=>{const er=$('derr');er.textContent='';const un=$('email').value.trim();if(!un)return er.textContent='اكتب اسم المستخدم';
 try{er.textContent='جاري البحث...';const o=await byUser(un);if(!o)return er.textContent='مفيش مستخدم بالاسم ده. اتأكد من الكتابة (إنجليزي صغير).';if(o.uid===U.uid)return er.textContent='ده اسمك انت';
@@ -601,7 +607,7 @@ $('pfphoto').onclick=()=>$('pffile').click();
 $('pffile').onchange=async e=>{const f=e.target.files[0];e.target.value='';if(!f)return;try{const u=await cropPick(f,{out:192,q:.85,limit:60000});if(u){pfPhoto=u;pfPaint()}}catch(err){$('pferr').textContent='مقدرتش أفتح الصورة'}};
 $('pfsave').onclick=async()=>{const er=$('pferr');er.textContent='';const name=$('pfname').value.trim(),un=$('pfuser').value.trim().toLowerCase().replace(/^@/,''),bio=$('pfbio').value.trim();
 if(!name)return er.textContent='اكتب اسمك';if(RESERVED.includes(un)&&!isAdm())return er.textContent='الاسم ده محجوز';if(noticeInfo&&noticeInfo.old===un)return er.textContent='اختار اسم مختلف عن الاسم اللي اتسحب منك';if(!UNRE.test(un))return er.textContent='اسم المستخدم من 3 ل 20 حرف: إنجليزي صغير وأرقام و _ و . بس';
-try{const old=myProf&&myProf.username;let claim=true;if(un!==old){const ex=await getDoc(doc(db,'usernames',un));if(ex.exists()&&ex.data().uid!==U.uid)return er.textContent='اسم المستخدم ده مأخوذ، جرب غيره';if(ex.exists())claim=false}else claim=false;
+try{const old=myProf&&myProf.username;let claim=true;if(un!==old){const ex=await getDoc(doc(db,'usernames',un));if(ex.exists()&&ex.data().uid!==U.uid)return er.textContent='اليوزر مستخدم';if(ex.exists())claim=false}else claim=false;
 const b=writeBatch(db);if(claim)b.set(doc(db,'usernames',un),{uid:U.uid});if(old&&old!==un)b.delete(doc(db,'usernames',old));
 if(noticeInfo)b.delete(doc(db,'notices',U.uid));b.set(doc(db,'profiles',U.uid),isAdm()?{username:un,name,photo:pfPhoto||'',bio,badge:'admin'}:{username:un,name,photo:pfPhoto||'',bio});await b.commit();
 myProf=isAdm()?{username:un,name,photo:pfPhoto||'',bio,badge:'admin'}:{username:un,name,photo:pfPhoto||'',bio};users[U.uid]=myProf;setMyAv();renderList();$('pf').close();if(pfResolve){pfResolve();pfResolve=null}}catch(e){er.textContent='خطأ: '+(e.code||'')+' '+e.message}};
@@ -800,17 +806,17 @@ $('girp').onclick=()=>{closeGI();openReport({kind:'group',target:'',chatId:cur.i
 $('girg').onclick=async()=>{const c=cur;try{const code=rand(16),b=writeBatch(db);b.set(doc(db,'invites','c_'+code),{chatId:c.id,name:c.name,photo:c.photo||'',desc:c.desc||'',n:c.members.length});if(c.invite)b.delete(doc(db,'invites','c_'+c.invite));b.set(doc(db,'chats',c.id),{invite:code},{merge:true});await b.commit();toast('رابط جديد، القديم بطل يشتغل')}catch(e){$('gierr').textContent='خطأ: '+(e.code||e.message)}};
 $('gilv').onclick=async()=>{const c=cur;if(gOwner(c)===U.uid)return;if(!await askDlg('مش هتقدر تشوف رسايله بعد كده.',{title:'مغادرة الجروب؟',ok:'مغادرة',icon:'logout',danger:1}))return;try{const ks=[c.invite&&'c_'+c.invite,c.uname&&'n_'+c.uname].filter(Boolean),mk=w=>{const b=writeBatch(db);b.update(doc(db,'chats',c.id),{members:arrayRemove(U.uid),['admins.'+U.uid]:deleteField(),['titles.'+U.uid]:deleteField()});b.set(...sysMsg(c.id,'leave',U.uid,''));if(w)ks.forEach(k=>b.update(doc(db,'invites',k),{n:c.members.length-1}));return b};try{await mk(1).commit()}catch(e){await mk(0).commit()}leaveView()}catch(e){$('gierr').textContent='خطأ: '+(e.code||e.message)}};
 $('gidel').onclick=async()=>{const c=cur;if(gOwner(c)!==U.uid)return;if(!await askDlg('الجروب هيتحذف نهائي عند كل الأعضاء.',{title:'حذف الجروب؟',ok:'حذف',icon:'trash',danger:1}))return;
-try{const b=writeBatch(db);if(c.invite)b.delete(doc(db,'invites','c_'+c.invite));if(c.uname)b.delete(doc(db,'invites','n_'+c.uname));b.delete(doc(db,'chats',c.id));try{await b.commit()}catch(e){await deleteDoc(doc(db,'chats',c.id))}leaveView()}catch(e){$('gierr').textContent='خطأ: '+(e.code||e.message)}};
+try{const b=writeBatch(db);if(c.invite)b.delete(doc(db,'invites','c_'+c.invite));if(c.uname)b.delete(doc(db,'invites','n_'+c.uname));if(c.uname){try{const rd=await getDoc(doc(db,'usernames',c.uname));if(rd.exists()&&rd.data().type==='group'&&rd.data().gid===c.id)b.delete(rd.ref||doc(db,'usernames',c.uname))}catch(e){}}b.delete(doc(db,'chats',c.id));try{await b.commit()}catch(e){await deleteDoc(doc(db,'chats',c.id))}leaveView()}catch(e){$('gierr').textContent='خطأ: '+(e.code||e.message)}};
 let gePhoto=null;const gePaint=u=>{const c=cur;$('geph').innerHTML=u?`<img src="${esc(u)}" alt="">`:`<div class="av" style="background:${colr(c.id)}">${esc(ini($('gename').value||c.name))}</div>`};
 $('gepick').onclick=()=>$('gefile').click();$('gefile').onchange=async e=>{const f=e.target.files[0];e.target.value='';if(!f)return;try{const u=await cropPick(f,{out:192,q:.85,limit:36000});if(u){gePhoto=u;gePaint(gePhoto)}}catch(x){$('geerr').textContent='مقدرتش أفتح الصورة'}};$('germ').onclick=()=>{gePhoto='';gePaint('')};
 $('gied').onclick=()=>{const c=cur;gePhoto=null;gePaint(c.photo||'');$('gename').value=c.name||'';$('gedesc').value=c.desc||'';$('geun').value=c.uname||'';$('geerr').textContent='';$('ge').showModal()};$('gex').onclick=()=>$('ge').close();
 $('gesave').onclick=async()=>{const c=cur,er=$('geerr'),name=$('gename').value.trim(),desc=$('gedesc').value.trim().slice(0,300),un=$('geun').value.trim().toLowerCase().replace(/^@/,'');
 if(!name)return er.textContent='اكتب اسم الجروب';if(un&&!UNRE.test(un))return er.textContent='يوزر الجروب: 3 ل 20 حرف إنجليزي صغير وأرقام و _ .';
 try{const old=c.uname||'',b=writeBatch(db);
-if(un!==old){if(un){const ex=await getDoc(doc(db,'invites','n_'+un));if(ex.exists())return er.textContent='يوزر الجروب ده مأخوذ';b.set(doc(db,'invites','n_'+un),{chatId:c.id,name,photo:gePhoto!==null?gePhoto:(c.photo||''),desc,n:c.members.length})}if(old)b.delete(doc(db,'invites','n_'+old))}
+if(un!==old){if(un){if(RESERVED.includes(un)&&!isAdm())return er.textContent='الاسم ده محجوز';const ex=await getDoc(doc(db,'invites','n_'+un)),rg=await getDoc(doc(db,'usernames',un));if(ex.exists()||rg.exists())return er.textContent='اليوزر مستخدم';b.set(doc(db,'usernames',un),{uid:U.uid,type:'group',gid:c.id});b.set(doc(db,'invites','n_'+un),{chatId:c.id,name,photo:gePhoto!==null?gePhoto:(c.photo||''),desc,n:c.members.length})}if(old){b.delete(doc(db,'invites','n_'+old));try{const ro=await getDoc(doc(db,'usernames',old));if(ro.exists()&&ro.data().type==='group'&&ro.data().gid===c.id)b.delete(doc(db,'usernames',old))}catch(e){}}}
 const np=gePhoto!==null?gePhoto:(c.photo||''),cp={name,desc,uname:un};if(gePhoto!==null)cp.photo=gePhoto;b.set(doc(db,'chats',c.id),cp,{merge:true});
 const iv={chatId:c.id,name,photo:np,desc};if(gePhoto!==null&&gePhoto!==(c.photo||''))b.set(...sysMsg(c.id,'photo','',gePhoto===''?'rm':''));if(name!==c.name)b.set(...sysMsg(c.id,'name','',name));if(c.invite)b.set(doc(db,'invites','c_'+c.invite),iv,{merge:true});if(un&&un===old)b.set(doc(db,'invites','n_'+un),iv,{merge:true});
-await b.commit();$('ge').close();$('ctitle').firstChild.textContent=name}catch(e){er.textContent='خطأ: '+(e.code||e.message)}};
+await b.commit();$('ge').close();$('ctitle').firstChild.textContent=name}catch(e){er.textContent=e.code==='permission-denied'&&un&&un!==old?'اليوزر مستخدم':'خطأ: '+(e.code||e.message)}};
 function memberSheet(u){const c=cur,me=U.uid,isO=me===gOwner(c),p=users[u]||{};$('mst').textContent=p.name||'';const B=$('msb');B.innerHTML='';
 const add=(icn,txt,fn,cls)=>{const b=document.createElement('button');b.className='btn g sh '+(cls||'');b.innerHTML=ic(icn)+txt;b.onclick=async()=>{$('msheet').close();try{await fn()}catch(e){alert('خطأ: '+(e.code||e.message))}};B.appendChild(b)};
 add('user','عرض الملف',()=>{openUser(u,c.id)});
@@ -1055,11 +1061,11 @@ const _ou=openUser;openUser=async(...a)=>{lastU=a[0];return _ou(...a)};
 const on=id=>$(id).classList.contains('on');
 const unm=u=>(users[u]||{}).username||'';const uidOf=x=>x&&(Object.keys(users).find(k=>users[k]&&users[k].username===x)||(users[x]?x:''));
 const gkey=c=>c.uname||c.id;
-const calc=()=>{if(on('ovs'))return '#/settings';if(on('ovt'))return '#/starred';if(on('ovm'))return '#/map';
+const calc=()=>{if(on('ovs'))return '#/settings';if(on('ovt'))return '#/starred';if(on('ovm'))return '#/map';if(on('ovb'))return '#/bamba';
 if(cur){let b;if(cur.saved)return '#/saved';if(cur.isGroup)b='#/group/'+encodeURIComponent(gkey(cur));else{const un=unm(otherOf(cur));b='#/chat/'+encodeURIComponent(un||cur.id)}
 if(on('gi'))return b+'/info';if(on('ovu')&&lastU){if(!cur.isGroup&&lastU===otherOf(cur))return b+'/info';const un=unm(lastU);return un?b+'/user/'+encodeURIComponent(un):b}return b}
 if(showArch)return '#/archive';return ''};
-const reset=()=>{try{closeOv()}catch(e){}try{closeGI()}catch(e){}};
+const reset=()=>{try{$('ovb').classList.remove('on')}catch(e){}try{closeOv()}catch(e){}try{closeGI()}catch(e){}};
 async function apply(h,first){const p=h.replace(/^#\/?/,'').split('/').map(decodeURIComponent);const k=p[0];
 const bad=()=>{reset();if(cur)leaveView();toast('الصفحة اللي كنت فيها مش موجودة','err')};
 if(!k){reset();if(cur)leaveView();if(showArch)setArch(false);return}
@@ -1072,13 +1078,47 @@ if(sub==='group'||sub==='info'){if(c.isGroup)await openGroup();else await openUs
 else if(sub==='user'&&p[3]){const u=uidOf(p[3]);if(u)await openUser(u,c.id);else toast('الصفحة اللي كنت فيها مش موجودة','err')}
 return}
 reset();if(cur)leaveView();
-if(k==='saved')await openSaved();else if(k==='settings')openSettings();else if(k==='starred')openStarred();else if(k==='map')openMap();else if(k==='archive')setArch(true);else toast('الصفحة اللي كنت فيها مش موجودة','err')}
+if(k==='bamba')window.openBamba();else if(k==='saved')await openSaved();else if(k==='settings')openSettings();else if(k==='starred')openStarred();else if(k==='map')openMap();else if(k==='archive')setArch(true);else toast('الصفحة اللي كنت فيها مش موجودة','err')}
 setInterval(async()=>{if(!U)return;
 if(!ready){if(!$('app')||$('app').style.display!=='flex'||$('pf').open)return;const h=location.hash;
 if(h&&/^#\/(chat|group)\//.test(h)&&!chats.length&&Date.now()-t0<7000)return;
-if(h&&h.length>2&&!/^#\/(chat\/|group\/|saved|settings|starred|map|archive)/.test(h)){history.replaceState(null,'',location.pathname+location.search);synced=''}
+if(h&&h.length>2&&!/^#\/(chat\/|group\/|bamba|saved|settings|starred|map|archive)/.test(h)){history.replaceState(null,'',location.pathname+location.search);synced=''}
 ready=true;if(location.hash.length>2){synced=location.hash;await apply(location.hash,true);const c=calc();if(c!==location.hash)history.replaceState(null,'',c?c:location.pathname+location.search);synced=location.hash}return}
 const c=calc();if(c!==synced){synced=c;if(c!==location.hash){if(c)history.pushState(null,'',c);else history.pushState(null,'',location.pathname+location.search)}}},250);
 addEventListener('popstate',async()=>{if(!ready||!U)return;if(location.hash===synced)return;synced=location.hash;await apply(location.hash)});
+}
+
+// ===== phase 10: one username namespace (people + groups) =====
+{const hint=(inp,id)=>{let h=document.getElementById(id);if(!h){h=document.createElement('div');h.id=id;h.className='uah';inp.insertAdjacentElement('afterend',h)}return h};
+const bind=(inp,id,mine)=>{let tm=0,seq=0;inp.addEventListener('input',()=>{const h=hint(inp,id);clearTimeout(tm);const v=inp.value.trim().toLowerCase().replace(/^@/,'');h.className='uah';if(!v){h.textContent='';return}
+if(!UNRE.test(v)){h.className='uah no';h.textContent='3 ل 20 حرف: إنجليزي صغير وأرقام و _ .';return}
+if(RESERVED.includes(v)&&!isAdm()){h.className='uah no';h.textContent='الاسم ده محجوز';return}
+h.className='uah wait';h.textContent='بتأكد...';const my=++seq;tm=setTimeout(async()=>{try{const d=await getDoc(doc(db,'usernames',v));if(my!==seq)return;
+if(!d.exists()){h.className='uah ok';h.innerHTML=ic('check')+'اليوزر متاح';return}
+const x=d.data();if(mine(x)){h.className='uah ok';h.innerHTML=ic('check')+'ده اليوزر بتاعك';return}
+h.className='uah no';h.innerHTML=ic('ban')+(x.type==='group'?'اليوزر مستخدم (بتاع جروب)':'اليوزر مستخدم (بتاع شخص)')}catch(e){if(my===seq){h.className='uah';h.textContent=''}}},350)})};
+bind($('pfuser'),'pfuh',x=>x.type!=='group'&&x.uid===U.uid);
+bind($('geun'),'geuh',x=>x.type==='group'&&cur&&x.gid===cur.id);
+const _gi=$('gied').onclick;$('gied').onclick=()=>{_gi();const h=document.getElementById('geuh');if(h){h.className='uah';h.textContent=''}};
+const _op=openProfile;openProfile=(...a)=>{const r=_op(...a);const h=document.getElementById('pfuh');if(h){h.className='uah';h.textContent=''}return r};
+// migration + self-heal: claim existing names; a group whose name collides with a person loses it (owner's client clears it)
+let mig=false;const t0=Date.now();const mt=setInterval(async()=>{if(mig||!U||!myProf)return;if(!chats.length&&Date.now()-t0<6000)return;mig=true;clearInterval(mt);
+try{const un=myProf.username;if(un){const d=await getDoc(doc(db,'usernames',un));if(!d.exists())await setDoc(doc(db,'usernames',un),{uid:U.uid})}}catch(e){}
+for(const c of chats){if(!c.isGroup||!c.uname||gOwner(c)!==U.uid)continue;try{const un=c.uname,d=await getDoc(doc(db,'usernames',un));
+if(!d.exists()){await setDoc(doc(db,'usernames',un),{uid:U.uid,type:'group',gid:c.id});continue}
+if(d.data().type==='group'&&d.data().gid===c.id)continue;
+const b=writeBatch(db);b.set(doc(db,'chats',c.id),{uname:''},{merge:true});
+try{const iv=await getDoc(doc(db,'invites','n_'+un));if(iv.exists()&&iv.data().chatId===c.id)b.delete(doc(db,'invites','n_'+un))}catch(e){}
+b.set(doc(db,'sysnotes',U.uid,'items','dup_'+c.id+'_'+un),{type:'dup',title:'اتشال يوزر الجروب',body:'اليوزر @'+un+' بتاع جروب "'+(c.name||'')+'" كان متكرر مع يوزر تاني، فاتشال من الجروب. تقدر تختار يوزر جديد من معلومات الجروب.',ts:serverTimestamp()});
+await b.commit()}catch(e){console.error(e)}}},800);
+
+// ===== Bamba system chat (read-only notices, own badge) =====
+const BMK=`<span class="bmk" title="حساب Bamba الرسمي"><svg viewBox="0 0 24 24"><path d="M12 3l2.2 6.1L21 12l-6.8 2.9L12 21l-2.2-6.1L3 12l6.8-2.9z" fill="#fff"/></svg></span>`;
+window.BMK=BMK;let bn=[],bseen=+(localStorage.bseen||0);
+const on2=id=>$(id).classList.contains('on');
+const bsub=setInterval(()=>{if(!U)return;clearInterval(bsub);onSnapshot(query(collection(db,'sysnotes',U.uid,'items'),orderBy('ts')),sn=>{bn=sn.docs.map(d=>({id:d.id,...d.data()}));if(on2('ovb'))paintB();else renderList()},e=>console.error(e))},400);
+function paintB(){const B=$('ovbbody');B.innerHTML='';bn.forEach(n=>{const d=document.createElement('div');d.className='msg bnm';const t=n.ts?new Date(n.ts.seconds*1000).toLocaleString('ar-EG',{day:'numeric',month:'long',hour:'2-digit',minute:'2-digit'}):'';d.innerHTML='<b></b><div class="bt"></div><span class="tm">'+t+'</span>';d.firstChild.textContent=n.title||'';d.querySelector('.bt').textContent=n.body||'';B.appendChild(d)});B.scrollTop=B.scrollHeight;bseen=bn.length;localStorage.bseen=bseen;renderList()}
+window.openBamba=()=>{$('ovb').classList.add('on');paintB()};$('ovbx').onclick=()=>$('ovb').classList.remove('on');
+const _rl=renderList;renderList=function(){_rl();if(!bn.length||showArch||$('q').value)return;const L=$('list'),d=document.createElement('div');d.className='item bamba';const un=bn.length-bseen;d.innerHTML=`<span class="av bav">${BMK}</span><div class="t"><b>Bamba ${BMK}</b><small>${esc(bn[bn.length-1].title||'')}</small></div><div class="ix">${un>0?`<span class="badge">${un}</span>`:''}</div>`;d.onclick=window.openBamba;L.insertBefore(d,L.firstChild)};
 }
 </script></body></html>
