@@ -1048,4 +1048,30 @@ const resub=()=>{if(!U)return;window.__subChats&&window.__subChats();if(cur)subM
 document.addEventListener('pointerdown',e=>{const b=e.target.closest('button');if(!b)return;const r=b.getBoundingClientRect(),d=Math.max(r.width,r.height),x=document.createElement('span');x.className='ripple';x.style.cssText=`width:${d}px;height:${d}px;left:${e.clientX-r.left-d/2}px;top:${e.clientY-r.top-d/2}px`;b.appendChild(x);setTimeout(()=>x.remove(),600)});
 
 
+
+// ===== phase 9: keep the current view in the URL hash (refresh + back button) =====
+{let lastU='',ready=false,synced=location.hash,t0=Date.now();
+const _ou=openUser;openUser=async(...a)=>{lastU=a[0];return _ou(...a)};
+const on=id=>$(id).classList.contains('on');
+const calc=()=>{if(on('ovs'))return '#/settings';if(on('ovt'))return '#/starred';if(on('ovm'))return '#/map';
+if(cur){const b='#/chat/'+encodeURIComponent(cur.id);if(on('gi'))return b+'/group';if(on('ovu')&&lastU)return b+'/user/'+encodeURIComponent(lastU);return b}
+if(showArch)return '#/archive';return ''};
+const reset=()=>{try{closeOv()}catch(e){}try{closeGI()}catch(e){}};
+async function apply(h,first){const p=h.replace(/^#\/?/,'').split('/').map(decodeURIComponent);const k=p[0];
+const bad=()=>{if(cur)leaveView();toast('الصفحة اللي كنت فيها مش موجودة','err')};
+if(!k){reset();if(cur)leaveView();if(showArch)setArch(false);return}
+if(k==='chat'){const id=p[1];const c=chats.find(x=>x.id===id);if(!id||!c){reset();return bad()}
+reset();if(!cur||cur.id!==id)open(id);await new Promise(r=>setTimeout(r,150));
+if(p[2]==='group'){if(c.isGroup)await openGroup();else toast('الصفحة اللي كنت فيها مش موجودة','err')}
+else if(p[2]==='user'&&p[3])await openUser(p[3],id);return}
+reset();if(cur)leaveView();
+if(k==='settings')openSettings();else if(k==='starred')openStarred();else if(k==='map')openMap();else if(k==='archive')setArch(true);else toast('الصفحة اللي كنت فيها مش موجودة','err')}
+setInterval(async()=>{if(!U)return;
+if(!ready){if(!$('app')||$('app').style.display!=='flex'||$('pf').open)return;const h=location.hash;
+if(h&&/^#\/chat\//.test(h)&&!chats.length&&Date.now()-t0<7000)return;
+if(h&&h.length>2&&!/^#\/(chat\/|settings|starred|map|archive)/.test(h)){history.replaceState(null,'',location.pathname+location.search);synced=''}
+ready=true;if(location.hash.length>2){synced=location.hash;await apply(location.hash,true);const c=calc();if(c!==location.hash)history.replaceState(null,'',c?c:location.pathname+location.search);synced=location.hash}return}
+const c=calc();if(c!==synced){synced=c;if(c!==location.hash){if(c)history.pushState(null,'',c);else history.pushState(null,'',location.pathname+location.search)}}},250);
+addEventListener('popstate',async()=>{if(!ready||!U)return;if(location.hash===synced)return;synced=location.hash;await apply(location.hash)});
+}
 </script></body></html>
